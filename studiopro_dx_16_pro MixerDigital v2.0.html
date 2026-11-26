@@ -1,0 +1,3485 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudioPro DX-16 Pro | 16-Channel Professional Digital Mixing Console</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --chassis-bg: #111317;
+            --strip-bg: #191b20;
+            --strip-border: #272a32;
+            --accent-amber: #f59e0b;
+            --accent-cyan: #06b6d4;
+            --accent-red: #ef4444;
+            --accent-green: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #08090b;
+            color: #e2e8f0;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101216;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2c313c;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Console Hardware Chassis */
+        .mixer-chassis {
+            background: linear-gradient(180deg, #1c1e24 0%, #121418 100%);
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .channel-strip {
+            background: linear-gradient(180deg, #1b1d23 0%, #14161a 100%);
+            border: 1px solid #282b34;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            transition: border-color 0.15s ease;
+        }
+
+        .channel-strip.selected-strip {
+            border-color: #06b6d4;
+            box-shadow: 0 0 14px rgba(6, 182, 212, 0.18), inset 0 1px 0 rgba(6, 182, 212, 0.25);
+        }
+
+        .master-strip {
+            background: linear-gradient(180deg, #221a1e 0%, #161215 100%);
+            border: 1px solid #3f2830;
+        }
+
+        /* Rotary Knob Styling */
+        .knob-container {
+            position: relative;
+            width: 34px;
+            height: 34px;
+            cursor: ns-resize;
+            touch-action: none;
+        }
+
+        .knob-lg {
+            width: 46px;
+            height: 46px;
+        }
+
+        .knob-dial {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #3d4350, #16181d 72%);
+            border: 2px solid #0b0c0e;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.65), inset 0 1px 1px rgba(255,255,255,0.16);
+            position: relative;
+        }
+
+        .knob-container:hover .knob-dial,
+        .knob-container.active .knob-dial {
+            border-color: #06b6d4;
+            box-shadow: 0 0 8px rgba(6, 182, 212, 0.45), inset 0 1px 1px rgba(255,255,255,0.2);
+        }
+
+        .knob-indicator {
+            position: absolute;
+            top: 3px;
+            left: 50%;
+            width: 2.5px;
+            height: 9px;
+            background-color: #38bdf8;
+            border-radius: 2px;
+            transform: translateX(-50%);
+            box-shadow: 0 0 4px #38bdf8;
+        }
+
+        .knob-lg .knob-indicator {
+            height: 13px;
+            width: 3px;
+        }
+
+        .knob-eq .knob-indicator { background-color: #34d399; box-shadow: 0 0 4px #34d399; }
+        .knob-aux .knob-indicator { background-color: #a78bfa; box-shadow: 0 0 4px #a78bfa; }
+        .knob-pan .knob-indicator { background-color: #fbbf24; box-shadow: 0 0 4px #fbbf24; }
+        .knob-gain .knob-indicator { background-color: #f87171; box-shadow: 0 0 4px #f87171; }
+        .knob-b1 .knob-indicator { background-color: #f43f5e; box-shadow: 0 0 5px #f43f5e; }
+        .knob-b2 .knob-indicator { background-color: #f59e0b; box-shadow: 0 0 5px #f59e0b; }
+        .knob-b3 .knob-indicator { background-color: #10b981; box-shadow: 0 0 5px #10b981; }
+        .knob-b4 .knob-indicator { background-color: #38bdf8; box-shadow: 0 0 5px #38bdf8; }
+        .knob-dyn .knob-indicator { background-color: #f97316; box-shadow: 0 0 4px #f97316; }
+        .knob-gate .knob-indicator { background-color: #a855f7; box-shadow: 0 0 4px #a855f7; }
+        .knob-afb .knob-indicator { background-color: #2dd4bf; box-shadow: 0 0 5px #2dd4bf; }
+
+        /* 100mm Vertical Fader Styling */
+        .fader-well {
+            position: relative;
+            width: 32px;
+            height: 185px;
+            background: #0a0b0e;
+            border-radius: 6px;
+            border: 1px solid #252830;
+            box-shadow: inset 0 3px 8px rgba(0,0,0,0.9);
+            display: flex;
+            justify-content: center;
+            cursor: ns-resize;
+            touch-action: none;
+        }
+
+        .fader-slot {
+            width: 4px;
+            height: 155px;
+            background: #040406;
+            margin-top: 15px;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .fader-cap {
+            position: absolute;
+            left: 50%;
+            width: 26px;
+            height: 38px;
+            transform: translate(-50%, 50%);
+            background: linear-gradient(180deg, #4b5563 0%, #1f2937 45%, #111827 50%, #374151 100%);
+            border: 1px solid #6b7280;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.3);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fader-cap::after {
+            content: '';
+            width: 18px;
+            height: 2px;
+            background-color: #f8fafc;
+            box-shadow: 0 0 4px rgba(255,255,255,0.85);
+        }
+
+        .master-fader .fader-cap {
+            background: linear-gradient(180deg, #dc2626 0%, #991b1b 45%, #7f1d1d 50%, #b91c1c 100%);
+            border-color: #f87171;
+        }
+
+        /* Hardware Buttons */
+        .hw-btn {
+            background: #22252d;
+            border: 1px solid #353946;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+            transition: all 0.1s ease;
+        }
+        .hw-btn:active {
+            transform: translateY(1px);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(180deg, #0891b2 0%, #0e7490 100%);
+            border-color: #22d3ee;
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(6, 182, 212, 0.45);
+        }
+
+        .bank-btn.active {
+            background: #f59e0b;
+            border-color: #fde68a;
+            color: #090a0c;
+            font-weight: 800;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+        }
+
+        .btn-sel.active {
+            background: #0284c7;
+            border-color: #7dd3fc;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(14, 165, 233, 0.7);
+        }
+
+        .btn-mute.active {
+            background: #dc2626;
+            border-color: #fca5a5;
+            color: #fff;
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.8);
+        }
+
+        .btn-solo.active {
+            background: #d97706;
+            border-color: #fde68a;
+            color: #fff;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+        }
+
+        .btn-link.active {
+            background: #059669;
+            border-color: #6ee7b7;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+        }
+
+        .btn-afb.active {
+            background: #0d9488;
+            border-color: #5eead4;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(20, 184, 166, 0.75);
+        }
+
+        .btn-hpf.active {
+            background: #7c3aed;
+            border-color: #c4b5fd;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.65);
+        }
+
+        .btn-mic.active {
+            background: #dc2626;
+            border-color: #fca5a5;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.75);
+        }
+
+        .btn-yt.active {
+            background: #e11d48;
+            border-color: #fda4af;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(225, 29, 72, 0.7);
+        }
+
+        .btn-phase.active {
+            background: #f97316;
+            border-color: #fdba74;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(249, 115, 22, 0.75);
+        }
+
+        .btn-48v.active {
+            background: #dc2626;
+            border-color: #fca5a5;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+        }
+
+        .btn-dyn.active {
+            background: #10b981;
+            border-color: #6ee7b7;
+            color: #064e3b;
+            font-weight: 800;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+        }
+
+        .btn-rec.active {
+            background: #e11d48;
+            border-color: #fda4af;
+            color: #fff;
+            animation: pulseRec 1.2s infinite;
+        }
+
+        @keyframes pulseRec {
+            0%, 100% { box-shadow: 0 0 6px rgba(225, 29, 72, 0.7); }
+            50% { box-shadow: 0 0 16px rgba(225, 29, 72, 1); }
+        }
+
+        .screw {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #3f4451 30%, #1c1e24 90%);
+            border: 1px solid #111317;
+        }
+
+        /* Explicit 16-column grid support for ALL 16 CH view */
+        .grid-cols-16 {
+            grid-template-columns: repeat(16, minmax(0, 1fr));
+        }
+        @media (min-width: 1024px) {
+            .lg\:grid-cols-17 {
+                grid-template-columns: repeat(17, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start p-2 sm:p-4">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- YouTube Player Modal / Floating Deck -->
+    <div id="yt-deck-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#14171f] border border-rose-500/40 rounded-2xl w-full max-w-2xl p-4 sm:p-5 shadow-2xl flex flex-col gap-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
+                    <h2 class="text-sm sm:text-base font-extrabold tracking-wider text-slate-100 font-mono">YOUTUBE MUSIC PLAYER &rarr; <span id="yt-target-ch-label" class="text-rose-400">CH 15</span></h2>
+                </div>
+                <button onclick="closeYouTubeDeck()" class="hw-btn px-2.5 py-1 rounded text-xs font-bold text-slate-300 hover:text-rose-400">CLOSE &times;</button>
+            </div>
+
+            <!-- YouTube URL / Video ID Input & Channel Routing -->
+            <div class="flex flex-col sm:flex-row gap-2">
+                <input id="yt-url-input" type="text" placeholder="Paste YouTube URL or Video ID (e.g., https://youtu.be/jfKfPfyJRdk)..."
+                       class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-rose-500 font-mono">
+                <select id="yt-route-select" onchange="changeYouTubeTargetChannel(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-mono text-cyan-300 focus:outline-none">
+                    <!-- Options 1..16 injected by JS -->
+                </select>
+                <button onclick="loadYouTubeFromInput()" class="hw-btn bg-rose-600 hover:bg-rose-500 border-rose-400 px-4 py-2 rounded-lg text-xs font-extrabold text-white tracking-wider">
+                    LOAD &amp; PLAY
+                </button>
+            </div>
+
+            <!-- Quick Lo-Fi / Backing Track Presets -->
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span class="text-slate-400 font-mono">PRESETS:</span>
+                <button onclick="quickLoadYouTube('jfKfPfyJRdk', 'Lofi Girl Radio')" class="hw-btn px-2 py-1 rounded text-slate-300 hover:text-rose-300">Lofi Beats</button>
+                <button onclick="quickLoadYouTube('5qap5aO4i9A', 'Chillhop Mix')" class="hw-btn px-2 py-1 rounded text-slate-300 hover:text-rose-300">Chillhop</button>
+                <button onclick="quickLoadYouTube('DWcJFNfaw9c', 'Ambient Synth')" class="hw-btn px-2 py-1 rounded text-slate-300 hover:text-rose-300">Ambient Synth</button>
+                <button onclick="quickLoadYouTube('rUxyKA_-grg', 'Drum Backing Track')" class="hw-btn px-2 py-1 rounded text-slate-300 hover:text-rose-300">Drum Track</button>
+            </div>
+
+            <!-- Embedded YouTube IFrame Player -->
+            <div class="relative w-full aspect-video bg-black rounded-xl overflow-hidden border border-slate-800">
+                <div id="yt-player-container" class="w-full h-full flex items-center justify-center text-xs text-slate-500 font-mono">
+                    Enter a YouTube link or choose a preset above to stream music
+                </div>
+            </div>
+
+            <!-- Capture Tab Audio to Mixer DSP Bridge -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/90 border border-slate-800 rounded-xl p-2.5">
+                <div class="text-[11px] text-slate-300">
+                    <strong class="text-cyan-400">DSP AUDIO BRIDGE:</strong> Capture browser tab audio so YouTube passes through <strong id="yt-bridge-ch" class="text-amber-400">CH 15</strong> EQ, FX &amp; VU Meters.
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btn-yt-capture" onclick="toggleYouTubeTabAudioCapture()" class="hw-btn px-3 py-1.5 rounded-lg text-xs font-bold text-cyan-300 border-cyan-700/60">
+                        ROUTE TAB AUDIO TO MIXER
+                    </button>
+                    <button onclick="stopYouTubeDeck()" class="hw-btn px-3 py-1.5 rounded-lg text-xs font-bold text-rose-400">
+                        STOP YT
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Studio Console Chassis -->
+    <div class="mixer-chassis w-full max-w-[1620px] rounded-2xl border border-slate-700/70 p-3 sm:p-4 flex flex-col gap-3">
+        
+        <!-- Top Master Console Bar: Branding, Navigation Menus & Global Transport -->
+        <header class="bg-[#111317] border border-slate-800 rounded-xl p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-3 shadow-inner">
+            
+            <!-- Brand & DSP Info -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
+                    <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-sm sm:text-base font-extrabold tracking-wider text-slate-100">STUDIOPRO <span class="text-amber-400">DX-16</span></h1>
+                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">PRO DSP ENGINE</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Anti-Feedback &bull; Gate &amp; Comp &bull; 4-Band PEQ &bull; 4 DCA Groups &bull; Stereo Bus</p>
+                </div>
+            </div>
+
+            <!-- MAIN MENU TABS -->
+            <nav class="flex flex-wrap items-center gap-1.5 bg-[#0b0c0f] p-1.5 rounded-xl border border-slate-800">
+                <button id="tab-mixer" onclick="switchMenuTab('mixer')" class="nav-tab active hw-btn px-3 py-1.5 rounded-lg text-xs font-bold tracking-wider flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <span>MIXER</span>
+                </button>
+                <button id="tab-dyn" onclick="switchMenuTab('dyn')" class="nav-tab hw-btn px-3 py-1.5 rounded-lg text-xs font-bold tracking-wider flex items-center gap-1.5 text-slate-300">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    <span>GATE / COMP / AFB</span>
+                </button>
+                <button id="tab-eq" onclick="switchMenuTab('eq')" class="nav-tab hw-btn px-3 py-1.5 rounded-lg text-xs font-bold tracking-wider flex items-center gap-1.5 text-slate-300">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+                    <span>PEQ &amp; RTA</span>
+                </button>
+                <button id="tab-fx" onclick="switchMenuTab('fx')" class="nav-tab hw-btn px-3 py-1.5 rounded-lg text-xs font-bold tracking-wider flex items-center gap-1.5 text-slate-300">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    <span>FX &amp; BUS MATRIX</span>
+                </button>
+            </nav>
+
+            <!-- Transport, Mic Scan, YouTube Music & Synth Loop Controls -->
+            <div class="flex flex-wrap items-center gap-2 bg-[#17191f] px-2.5 py-1.5 rounded-lg border border-slate-800">
+                <button id="btn-play" class="hw-btn px-3 py-1.5 rounded-md flex items-center gap-1 text-xs font-bold text-emerald-400 hover:bg-slate-800">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <span>PLAY</span>
+                </button>
+                <button id="btn-pause" class="hw-btn px-2.5 py-1.5 rounded-md flex items-center gap-1 text-xs font-bold text-amber-400 hover:bg-slate-800">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    <span>PAUSE</span>
+                </button>
+                <button id="btn-stop" class="hw-btn px-2.5 py-1.5 rounded-md flex items-center gap-1 text-xs font-bold text-rose-400 hover:bg-slate-800">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+                    <span>STOP</span>
+                </button>
+
+                <button onclick="refreshAudioInputDevices(true)" class="hw-btn px-2.5 py-1.5 rounded-md flex items-center gap-1.5 text-xs font-semibold text-amber-300 border-amber-700/50 hover:bg-slate-800" title="Scan Internal & External Microphones">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                    <span>SCAN MICS</span>
+                </button>
+
+                <button id="btn-yt-open" onclick="openYouTubeDeck(engine.yt.channelIdx)" class="hw-btn px-2.5 py-1.5 rounded-md flex items-center gap-1.5 text-xs font-bold text-rose-400 border-rose-800/60 bg-rose-950/30 hover:bg-rose-950/60">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>YOUTUBE MUSIC</span>
+                </button>
+
+                <button id="btn-demo-synth" class="hw-btn px-2.5 py-1.5 rounded-md flex items-center gap-1.5 text-xs font-semibold text-cyan-300 border-cyan-800/60 bg-cyan-950/30">
+                    <span id="demo-led" class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+                    <span>SYNTH DEMO: ON</span>
+                </button>
+
+                <div class="flex items-center gap-1 bg-slate-950 px-2 py-1 rounded border border-slate-800">
+                    <button onclick="handleTapTempo()" class="text-[10px] font-mono font-bold text-amber-400 hover:text-amber-300 px-1 rounded bg-slate-900 border border-slate-700" title="Tap Tempo">TAP</button>
+                    <input id="bpm-input" type="number" min="60" max="180" value="124" class="w-10 bg-transparent font-mono text-xs text-amber-400 font-bold focus:outline-none text-center">
+                </div>
+
+                <button id="btn-master-rec" onclick="toggleMasterRecording()" class="hw-btn px-2.5 py-1.5 rounded-md flex items-center gap-1.5 text-xs font-extrabold text-rose-400 border-rose-800/70" title="Record Master Stereo Output to WAV">
+                    <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                    <span id="rec-label">REC WAV</span>
+                </button>
+
+                <button id="btn-clear-solo" onclick="clearAllSolos()" class="hw-btn px-2 py-1.5 rounded-md text-[10px] font-extrabold text-slate-400 hover:text-amber-300" title="Clear All Solo Channels">
+                    CLR SOLO
+                </button>
+            </div>
+
+            <!-- Scene Presets -->
+            <div class="flex items-center gap-1.5">
+                <select id="scene-select" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-md px-2 py-1.5 focus:outline-none">
+                    <option value="scene_1">Scene 1: Live Band 16ch</option>
+                    <option value="scene_2">Scene 2: Club Electronic</option>
+                    <option value="scene_3">Scene 3: Flat Studio</option>
+                </select>
+                <button id="btn-save-scene" class="hw-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-200 hover:text-cyan-400">SAVE</button>
+                <button id="btn-load-scene" class="hw-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-200 hover:text-amber-400">LOAD</button>
+            </div>
+        </header>
+
+        <!-- ===================================================================== -->
+        <!-- MENU 1: MIXER VIEW (16 CHANNELS + INDEPENDENT MASTER L & MASTER R)    -->
+        <!-- ===================================================================== -->
+        <section id="view-mixer" class="flex flex-col gap-3">
+            
+            <!-- Channel Bank Selector & Pro Bus Telemetry Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-[#13151a] px-3 py-2 rounded-xl border border-slate-800/90">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider mr-1">LAYER / BANK:</span>
+                    <button id="bank-btn-1-8" onclick="setChannelBank('1-8')" class="bank-btn active hw-btn px-3 py-1 rounded text-xs font-bold tracking-wide">CH 1 – 8</button>
+                    <button id="bank-btn-9-16" onclick="setChannelBank('9-16')" class="bank-btn hw-btn px-3 py-1 rounded text-xs font-bold tracking-wide text-slate-300">CH 9 – 16</button>
+                    <button id="bank-btn-all" onclick="setChannelBank('all')" class="bank-btn hw-btn px-3 py-1 rounded text-xs font-bold tracking-wide text-slate-300">ALL 16 CH</button>
+                    <button id="bank-btn-dca" onclick="setChannelBank('dca')" class="bank-btn hw-btn px-3 py-1 rounded text-xs font-bold tracking-wide text-amber-300 border-amber-700/50">DCA &amp; SUB-BUSES</button>
+                    <span class="text-slate-700 mx-0.5">|</span>
+                    <button id="btn-strip-scope-mode" onclick="cycleStripScopeMode()" class="hw-btn px-2.5 py-1 rounded text-[11px] font-mono font-bold text-cyan-300 border-cyan-700/60 bg-cyan-950/30 hover:bg-cyan-950/60" title="Switch Per-Channel Mini Display Mode">
+                        OLED: RTA + OSC
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 text-xs">
+                    <div class="hidden md:flex items-center gap-2 bg-slate-950 px-2.5 py-1 rounded border border-slate-800 font-mono text-[11px]">
+                        <span class="text-slate-400">INTEGRATED LUFS:</span>
+                        <span id="master-lufs-readout" class="text-emerald-400 font-bold">-14.2 LUFS</span>
+                        <span class="text-slate-600">|</span>
+                        <span class="text-slate-400">PHASE CORR:</span>
+                        <span id="master-phase-readout" class="text-cyan-400 font-bold">+0.98</span>
+                    </div>
+                    <span class="text-slate-400">Selected: <strong id="mixer-selected-ch-badge" class="text-cyan-400 font-mono">CH 1 (KICK)</strong></span>
+                    <button onclick="switchMenuTab('dyn')" class="hw-btn px-2 py-1 rounded text-[11px] font-semibold text-teal-400 hover:bg-slate-800">
+                        ANTI-FEEDBACK &amp; DYN
+                    </button>
+                    <button onclick="switchMenuTab('eq')" class="hw-btn px-2 py-1 rounded text-[11px] font-semibold text-emerald-400 hover:bg-slate-800">
+                        PEQ &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Console Surface: Left Input Strips + Right Permanent Master L & Master R -->
+            <div class="flex flex-col xl:flex-row gap-3 items-stretch">
+                
+                <!-- 16 Input Channels Container (Scrollable when showing all 16) -->
+                <div class="flex-1 overflow-x-auto pb-1">
+                    <div id="channels-grid" class="grid grid-cols-8 gap-2 min-w-[940px]">
+                        <!-- Channels 1..16 dynamically rendered here -->
+                    </div>
+                </div>
+
+                <!-- Permanent Independent MASTER L and MASTER R Section -->
+                <div id="master-section" class="shrink-0 flex flex-col bg-[#161215] border border-rose-900/50 rounded-xl p-2.5 gap-2">
+                    <!-- Master Link Header -->
+                    <div class="flex items-center justify-between gap-2 bg-rose-950/30 px-2.5 py-1.5 rounded-lg border border-rose-900/50">
+                        <span class="text-[11px] font-bold tracking-wider text-rose-300 font-mono">MASTER OUT</span>
+                        <button id="btn-master-link" onclick="toggleMasterLink()" class="btn-link active hw-btn px-2.5 py-1 rounded text-[10px] font-extrabold tracking-wider flex items-center gap-1" title="Link or Unlink Master L & Master R Faders">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                            <span id="master-link-label">LINK L/R: ON</span>
+                        </button>
+                    </div>
+
+                    <!-- Dual Independent Strips: MASTER L & MASTER R -->
+                    <div id="master-strips-container" class="grid grid-cols-2 gap-2 flex-1">
+                        <!-- Master L and Master R strips injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MENU: PER-CHANNEL NOISE GATE, COMPRESSOR & ANTI-FEEDBACK VIEW         -->
+        <!-- ===================================================================== -->
+        <section id="view-dyn" class="hidden flex-col gap-3">
+            <!-- Channel Selector Strip -->
+            <div class="bg-[#121419] border border-slate-800 rounded-xl p-2.5 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-orange-400 font-mono uppercase tracking-wider">DYNAMICS &amp; ANTI-FEEDBACK PROCESSOR:</span>
+                        <span id="dyn-active-title" class="px-2.5 py-0.5 rounded bg-orange-950/60 border border-orange-700/60 text-xs font-bold text-orange-200 font-mono">CH 1 - KICK</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="applyDynPreset('vocal')" class="hw-btn px-2.5 py-1 rounded text-[11px] font-semibold text-cyan-300">VOCAL + AFB</button>
+                        <button onclick="applyDynPreset('drum')" class="hw-btn px-2.5 py-1 rounded text-[11px] font-semibold text-amber-300">DRUM PUNCH</button>
+                        <button onclick="applyDynPreset('reset')" class="hw-btn px-2.5 py-1 rounded text-[11px] font-semibold text-slate-300">BYPASS ALL</button>
+                    </div>
+                </div>
+                <div id="dyn-channel-selector-bar" class="grid grid-cols-6 sm:grid-cols-9 lg:grid-cols-17 gap-1.5"></div>
+            </div>
+
+            <!-- Interactive Transfer Curve Canvas + Anti-Feedback + Gate & Compressor Controls -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+                <!-- Transfer Curve Visualizer -->
+                <div class="lg:col-span-3 bg-[#0b0d10] border border-slate-800 rounded-xl p-3 flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>TRANSFER CURVE (I/O dB)</span>
+                        <span id="dyn-gr-live" class="text-orange-400 font-bold">GR: 0.0 dB</span>
+                    </div>
+                    <div class="w-full h-[210px] rounded-lg overflow-hidden border border-slate-800 bg-[#07080a]">
+                        <canvas id="dyn-canvas" class="w-full h-full block"></canvas>
+                    </div>
+                    <div class="flex flex-col gap-1 bg-slate-950 p-2 rounded border border-slate-800">
+                        <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>GAIN REDUCTION</span>
+                            <span id="dyn-gr-val" class="text-orange-400">0.0 dB</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-900 rounded overflow-hidden flex justify-end">
+                            <div id="dyn-gr-meter" class="h-full bg-orange-500 transition-all duration-75" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anti-Feedback Suppressor (AFS) Module -->
+                <div class="lg:col-span-3 channel-strip rounded-xl p-4 flex flex-col justify-between gap-3 border-teal-800/60">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <div>
+                            <h3 class="text-sm font-extrabold font-mono text-teal-400">ANTI-FEEDBACK (AFS)</h3>
+                            <p class="text-[11px] text-slate-400">4x Auto-Notch + Acoustic Echo Cancel</p>
+                        </div>
+                        <button id="btn-afb-enable" onclick="toggleChannelAfb(engine.selectedChannel)" class="btn-afb hw-btn px-3 py-1 rounded text-xs font-extrabold text-slate-300">OFF</button>
+                    </div>
+                    <div class="flex items-center justify-around py-2 bg-slate-900/50 rounded-xl border border-slate-800/80">
+                        <div id="afb-knobs-grid"></div>
+                        <div class="flex flex-col gap-1.5 items-center">
+                            <button onclick="resetChannelAfb(engine.selectedChannel)" class="hw-btn px-3 py-1.5 rounded text-[10px] font-extrabold text-amber-300 border-amber-700/50 hover:bg-slate-800">
+                                RESET NOTCHES
+                            </button>
+                            <span class="text-[9px] font-mono text-slate-400">Q: 18.0 | -15dB CUT</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/90 p-2 rounded-lg border border-slate-800 flex flex-col gap-1">
+                        <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>LOCKED FREQUENCIES:</span>
+                            <span id="afb-lock-count" class="text-teal-400 font-bold">0 / 4 ACTIVE</span>
+                        </div>
+                        <div id="afb-notches-list" class="grid grid-cols-4 gap-1 text-center font-mono text-[10px]">
+                            <span class="bg-slate-900 py-1 rounded text-slate-500">OPEN</span>
+                            <span class="bg-slate-900 py-1 rounded text-slate-500">OPEN</span>
+                            <span class="bg-slate-900 py-1 rounded text-slate-500">OPEN</span>
+                            <span class="bg-slate-900 py-1 rounded text-slate-500">OPEN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Noise Gate Module -->
+                <div class="lg:col-span-3 channel-strip rounded-xl p-4 flex flex-col justify-between gap-3 border-purple-900/40">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <div>
+                            <h3 class="text-sm font-extrabold font-mono text-purple-400">NOISE GATE</h3>
+                            <p class="text-[11px] text-slate-400">Eliminates stage bleed &amp; mic noise</p>
+                        </div>
+                        <button id="btn-gate-enable" onclick="toggleChannelGate()" class="btn-dyn hw-btn px-3 py-1 rounded text-xs font-extrabold text-slate-300">OFF</button>
+                    </div>
+                    <div id="gate-knobs-grid" class="grid grid-cols-2 gap-2 py-2 bg-slate-900/50 rounded-xl border border-slate-800/80 justify-items-center"></div>
+                    <div class="text-[10px] font-mono text-slate-400 bg-slate-950/80 p-2 rounded-lg border border-slate-800 flex justify-between">
+                        <span>STATUS:</span>
+                        <span id="gate-status-badge" class="text-emerald-400 font-bold">OPEN</span>
+                    </div>
+                </div>
+
+                <!-- VCA/Opto Compressor Module -->
+                <div class="lg:col-span-3 channel-strip rounded-xl p-4 flex flex-col justify-between gap-3 border-orange-900/40">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <div>
+                            <h3 class="text-sm font-extrabold font-mono text-orange-400">COMPRESSOR</h3>
+                            <p class="text-[11px] text-slate-400">Controls vocal peaks &amp; sustain</p>
+                        </div>
+                        <button id="btn-comp-enable" onclick="toggleChannelComp()" class="btn-dyn hw-btn px-3 py-1 rounded text-xs font-extrabold text-slate-300">OFF</button>
+                    </div>
+                    <div id="comp-knobs-grid" class="grid grid-cols-3 gap-1.5 py-2 bg-slate-900/50 rounded-xl border border-slate-800/80 justify-items-center"></div>
+                    <div class="text-[10px] font-mono text-slate-400 bg-slate-950/80 p-2 rounded-lg border border-slate-800 flex justify-between">
+                        <span>MODE:</span>
+                        <span class="text-cyan-400 font-bold">RMS / PEAK SOFT-KNEE</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MENU 2: DEDICATED PER-CHANNEL 4-BAND PARAMETRIC EQUALISER VIEW        -->
+        <!-- ===================================================================== -->
+        <section id="view-eq" class="hidden flex-col gap-3">
+            
+            <!-- Top Channel Selector Strip (CH 1 to CH 16 + MASTER L/R) -->
+            <div class="bg-[#121419] border border-slate-800 rounded-xl p-2.5 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-cyan-400 font-mono uppercase tracking-wider">SELECT CHANNEL FOR EQ:</span>
+                        <span id="eq-active-title" class="px-2.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-700/60 text-xs font-bold text-cyan-200 font-mono">CH 1 - KICK</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="btn-eq-bypass" onclick="toggleChannelEqBypass()" class="hw-btn px-3 py-1 rounded text-xs font-bold text-emerald-400">
+                            EQ ACTIVE
+                        </button>
+                        <button onclick="resetSelectedChannelEq()" class="hw-btn px-3 py-1 rounded text-xs font-semibold text-slate-300 hover:text-amber-400">
+                            FLAT RESET
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 16 Channel Buttons + Master EQ Button -->
+                <div id="eq-channel-selector-bar" class="grid grid-cols-6 sm:grid-cols-9 lg:grid-cols-17 gap-1.5">
+                    <!-- Buttons injected by JS -->
+                </div>
+            </div>
+
+            <!-- Interactive Real-Time Frequency Response Curve & FFT Spectrum Analyzer Canvas -->
+            <div class="bg-[#0b0d10] border border-slate-800 rounded-xl p-3 flex flex-col gap-2 relative">
+                <div class="flex flex-wrap items-center justify-between text-[11px] font-mono text-slate-400 px-1">
+                    <span>4-BAND PARAMETRIC EQ CURVE &amp; REAL-TIME FFT ANALYZER (20Hz – 20kHz)</span>
+                    <span class="text-cyan-400">Drag nodes directly on graph or adjust rotary encoders below</span>
+                </div>
+                <div class="w-full h-[270px] sm:h-[310px] relative rounded-lg overflow-hidden border border-slate-800/90 bg-[#07080a]">
+                    <canvas id="eq-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+                </div>
+            </div>
+
+            <!-- 5-Section Parametric EQ Controls: HPF + Band 1 (Low) + Band 2 (Low-Mid) + Band 3 (High-Mid) + Band 4 (High) -->
+            <div id="eq-bands-controls" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <!-- Dynamically populated for selected channel -->
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MENU 3: FX, STEREO GROUP BUSES & SYSTEM UTILITIES RACK                -->
+        <!-- ===================================================================== -->
+        <section id="view-fx" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Stereo Reverb Processor -->
+            <div class="channel-strip rounded-xl p-4 flex flex-col gap-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <span class="text-sm font-bold text-purple-400 font-mono">FX 1: STEREO HALL REVERB</span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-950/60 text-purple-300 border border-purple-800">AUX SEND 1</span>
+                </div>
+                <div class="grid grid-cols-3 gap-3 justify-items-center py-2 bg-slate-900/50 rounded-lg border border-slate-800/70" id="fx1-knobs"></div>
+                <p class="text-xs text-slate-400">Adjust <strong class="text-purple-300">FX1</strong> knob on any of the 16 channels to send signal into the Stereo Reverb engine.</p>
+            </div>
+
+            <!-- Stereo Ping-Pong Delay Processor -->
+            <div class="channel-strip rounded-xl p-4 flex flex-col gap-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <span class="text-sm font-bold text-cyan-400 font-mono">FX 2: ANALOG STEREO DELAY</span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950/60 text-cyan-300 border border-cyan-800">AUX SEND 2</span>
+                </div>
+                <div class="grid grid-cols-3 gap-3 justify-items-center py-2 bg-slate-900/50 rounded-lg border border-slate-800/70" id="fx2-knobs"></div>
+                <p class="text-xs text-slate-400">Adjust <strong class="text-cyan-300">FX2</strong> knob on any of the 16 channels to feed the warm lowpass-filtered stereo delay.</p>
+            </div>
+
+            <!-- Master Bus Compressor / Limiter -->
+            <div class="master-strip rounded-xl p-4 flex flex-col gap-4">
+                <div class="flex items-center justify-between border-b border-rose-900/50 pb-2">
+                    <span class="text-sm font-bold text-rose-400 font-mono">MASTER BUS LIMITER</span>
+                    <button id="btn-fx-limiter" onclick="toggleLimiter()" class="hw-btn btn-link active px-2.5 py-1 rounded text-xs font-bold">ACTIVE (-1.0 dB)</button>
+                </div>
+                <div class="flex flex-col gap-2 bg-slate-950/70 p-3 rounded-lg border border-slate-800">
+                    <div class="flex justify-between text-xs font-mono">
+                        <span class="text-slate-400">GAIN REDUCTION:</span>
+                        <span id="fx-gr-text" class="text-amber-400 font-bold">0.0 dB</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-900 rounded overflow-hidden border border-slate-800 flex justify-end">
+                        <div id="fx-gr-bar" class="h-full bg-amber-500 transition-all duration-75" style="width: 0%"></div>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400">Protects Master Left &amp; Right outputs against digital clipping while maintaining punch and headroom.</p>
+            </div>
+
+            <!-- System Oscillator / Pink Noise & Talkback Generator -->
+            <div class="channel-strip rounded-xl p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <span class="text-sm font-bold text-amber-400 font-mono">TEST OSC &amp; TALKBACK</span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-800">CALIBRATION</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="btn-osc-sine" onclick="toggleTestOscillator('sine')" class="hw-btn py-2 rounded-lg text-xs font-bold text-cyan-300">1kHz SINE</button>
+                    <button id="btn-osc-pink" onclick="toggleTestOscillator('pink')" class="hw-btn py-2 rounded-lg text-xs font-bold text-pink-300">PINK NOISE</button>
+                </div>
+                <button id="btn-talkback" onmousedown="setTalkback(true)" onmouseup="setTalkback(false)" onmouseleave="setTalkback(false)" ontouchstart="setTalkback(true)" ontouchend="setTalkback(false)"
+                        class="hw-btn py-2.5 rounded-lg text-xs font-extrabold tracking-wider text-amber-300 border-amber-700/60 bg-amber-950/30 active:bg-amber-600 active:text-slate-950">
+                    HOLD TO TALKBACK (DIM -15dB)
+                </button>
+                <p class="text-[11px] text-slate-400">Test PA speakers or hold Talkback to dim music &amp; speak to stage monitors.</p>
+            </div>
+        </section>
+
+        <!-- Console Footer Legend -->
+        <footer class="flex flex-wrap items-center justify-between text-[11px] text-slate-500 px-2 pt-1 border-t border-slate-800/80 gap-2">
+            <div>
+                <strong class="text-slate-300">TIP:</strong> Aktifkan tombol <span class="text-teal-400 font-bold">AFB (Anti-Feedback)</span> pada channel Mic untuk otomatis memotong frekuensi <em>howling / feedback</em> secara real-time.
+            </div>
+            <div class="flex items-center gap-3 font-mono">
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> -18dB</span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> -6dB</span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span> 0dB PEAK</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * StudioPro DX-16 Pro Digital Console
+         * 16 Full Input Channels + Anti-Feedback Suppressor (4x Auto-Notch + AEC) + Gate/Comp + 4-Band PEQ + 4 DCA + Master L/R
+         */
+
+        // ==========================================
+        // 1. HELPER UTILITIES & TOAST NOTIFICATIONS
+        // ==========================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const styles = {
+                info: 'border-cyan-500/60 bg-slate-900/95 text-cyan-200',
+                success: 'border-emerald-500/60 bg-slate-900/95 text-emerald-200',
+                warn: 'border-amber-500/60 bg-slate-900/95 text-amber-200'
+            };
+            toast.className = `px-3.5 py-2 rounded-lg border text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        function faderToGain(pos) {
+            if (pos <= 0.005) return 0;
+            if (pos <= 0.76) {
+                const norm = pos / 0.76;
+                const db = -60 * (1 - Math.pow(norm, 0.55));
+                return Math.pow(10, db / 20);
+            } else {
+                const norm = (pos - 0.76) / 0.24;
+                const db = norm * 10;
+                return Math.pow(10, db / 20);
+            }
+        }
+
+        function faderToDbString(pos) {
+            if (pos <= 0.005) return '-∞ dB';
+            const gain = faderToGain(pos);
+            const db = 20 * Math.log10(gain);
+            return (db >= 0 ? '+' : '') + db.toFixed(1) + ' dB';
+        }
+
+        function formatFreq(hz) {
+            return hz >= 1000 ? (hz / 1000).toFixed(2) + 'k' : Math.round(hz) + 'Hz';
+        }
+
+        function formatPan(val) {
+            if (Math.abs(val) < 0.04) return 'C';
+            const pct = Math.round(Math.abs(val) * 100);
+            return val < 0 ? `L${pct}` : `R${pct}`;
+        }
+
+        // ==========================================
+        // 2. 16-CHANNEL & DUAL MASTER ENGINE
+        // ==========================================
+        const CHANNEL_PRESET_META = [
+            { label: 'KICK', color: '#f43f5e', role: 'kick' },
+            { label: 'SNARE', color: '#fb923c', role: 'snare' },
+            { label: 'HI-HAT', color: '#facc15', role: 'hat' },
+            { label: 'CLAP/PERC', color: '#a3e635', role: 'clap' },
+            { label: 'SUB BASS', color: '#34d399', role: 'bass' },
+            { label: 'SYNTH PAD', color: '#22d3ee', role: 'pad' },
+            { label: 'ARP LEAD', color: '#38bdf8', role: 'arp' },
+            { label: 'CHORD STAB', color: '#818cf8', role: 'stab' },
+            { label: 'VOCAL LEAD', color: '#c084fc', role: 'none' },
+            { label: 'VOCAL BCK', color: '#e879f9', role: 'none' },
+            { label: 'GUITAR L', color: '#fb7185', role: 'none' },
+            { label: 'GUITAR R', color: '#f472b6', role: 'none' },
+            { label: 'KEYS / PNO', color: '#60a5fa', role: 'none' },
+            { label: 'TOMS', color: '#2dd4bf', role: 'none' },
+            { label: 'OVERHEADS', color: '#4ade80', role: 'none' },
+            { label: 'AMBIENCE', color: '#94a3b8', role: 'none' }
+        ];
+
+        function createDefaultEqConfig() {
+            return {
+                bypass: false,
+                hpfOn: false,
+                hpfFreq: 80,
+                bands: [
+                    { name: 'BAND 1 (LOW)', type: 'lowshelf', freq: 100, gain: 0, q: 0.7, color: '#f43f5e' },
+                    { name: 'BAND 2 (LO-MID)', type: 'peaking', freq: 420, gain: 0, q: 1.2, color: '#f59e0b' },
+                    { name: 'BAND 3 (HI-MID)', type: 'peaking', freq: 2400, gain: 0, q: 1.4, color: '#10b981' },
+                    { name: 'BAND 4 (HIGH)', type: 'highshelf', freq: 8500, gain: 0, q: 0.7, color: '#38bdf8' }
+                ]
+            };
+        }
+
+        class Console16Engine {
+            constructor() {
+                this.ctx = null;
+                this.isPlaying = false;
+                this.demoMode = true;
+                this.bpm = 124;
+                this.stepIndex = 0;
+                this.schedulerTimer = null;
+                this.nextNoteTime = 0;
+
+                this.activeTab = 'mixer';
+                this.currentBank = '1-8';
+                this.stripScopeMode = 'both'; // 'both' | 'rta' | 'osc' | 'off'
+                this.selectedChannel = 0;
+
+                // Initialize 16 Input Channels with Anti-Feedback (AFB) State
+                this.channels = CHANNEL_PRESET_META.map((meta, i) => ({
+                    id: i,
+                    name: `CH ${i + 1}`,
+                    label: meta.label,
+                    color: meta.color,
+                    role: meta.role,
+                    gain: 0,
+                    fx1: i === 1 || i === 5 || i === 6 ? 0.35 : 0.1,
+                    fx2: i === 6 || i === 7 ? 0.42 : 0.05,
+                    pan: i === 2 ? -0.2 : (i === 7 ? 0.25 : 0),
+                    fader: i < 8 ? 0.76 : 0.72,
+                    mute: false,
+                    solo: false,
+                    phaseInvert: false,
+                    phantom48v: i >= 8 && i <= 11,
+                    dcaGroup: i < 4 ? 1 : (i === 4 ? 2 : (i >= 5 && i <= 7 ? 3 : (i >= 8 && i <= 9 ? 4 : 0))),
+                    stereoLinkNext: (i === 10 || i === 14),
+                    gate: { enabled: false, threshold: -42, range: -40, attack: 0.005, release: 0.12 },
+                    comp: { enabled: i === 0 || i === 4, threshold: i === 0 ? -14 : -16, ratio: 4, attack: 0.01, release: 0.15, makeup: i === 0 ? 2.0 : 1.5 },
+                    afb: {
+                        enabled: i === 8 || i === 9, // Default ON for Vocal Lead & Vocal Back
+                        sensitivity: 165,             // FFT peak trigger threshold (120..220)
+                        notches: [
+                            { active: false, freq: 1000, cut: -15, q: 18 },
+                            { active: false, freq: 2000, cut: -15, q: 18 },
+                            { active: false, freq: 3500, cut: -15, q: 18 },
+                            { active: false, freq: 5000, cut: -15, q: 18 }
+                        ],
+                        lastTriggerTime: 0
+                    },
+                    fileName: i < 8 ? `Synth: ${meta.label}` : 'No Audio File',
+                    audioBuffer: null,
+                    sourceNode: null,
+                    micDeviceId: 'default',
+                    micActive: false,
+                    micStream: null,
+                    micSourceNode: null,
+                    eq: createDefaultEqConfig()
+                }));
+
+                this.audioInputDevices = [
+                    { deviceId: 'default', label: 'Internal / Default Mic' }
+                ];
+
+                this.yt = {
+                    channelIdx: 14,
+                    videoId: '',
+                    title: '',
+                    active: false,
+                    captureStream: null,
+                    captureSourceNode: null
+                };
+
+                this.channels[0].eq.bands[0].gain = 2.5;
+                this.channels[0].eq.bands[1].gain = -2.0;
+                this.channels[4].eq.hpfOn = true;
+                this.channels[4].eq.hpfFreq = 35;
+                this.channels[4].eq.bands[0].gain = 2.0;
+
+                this.dcas = [
+                    { id: 1, name: 'DCA 1', label: 'DRUMS', color: '#f43f5e', fader: 0.76, mute: false, solo: false },
+                    { id: 2, name: 'DCA 2', label: 'BASS', color: '#34d399', fader: 0.76, mute: false, solo: false },
+                    { id: 3, name: 'DCA 3', label: 'SYNTHS', color: '#38bdf8', fader: 0.76, mute: false, solo: false },
+                    { id: 4, name: 'DCA 4', label: 'VOCALS', color: '#c084fc', fader: 0.76, mute: false, solo: false }
+                ];
+                this.oscNode = null;
+                this.oscGain = null;
+                this.oscType = null;
+                this.talkbackActive = false;
+
+                this.master = {
+                    linked: true,
+                    faderL: 0.76,
+                    faderR: 0.76,
+                    muteL: false,
+                    muteR: false,
+                    limiter: true,
+                    eq: createDefaultEqConfig()
+                };
+
+                this.fx = {
+                    revDecay: 2.3,
+                    revWet: 0.55,
+                    revTone: 4500,
+                    delTime: 0.36,
+                    delFeedback: 0.45,
+                    delWet: 0.48
+                };
+
+                this.nodes = {
+                    tracks: [],
+                    fx: {},
+                    master: {}
+                };
+            }
+
+            initAudioContext() {
+                if (this.ctx) {
+                    if (this.ctx.state === 'suspended') this.ctx.resume();
+                    return;
+                }
+
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                this.ctx = new AudioCtx();
+
+                // 1. Master Stereo Bus
+                const masterSum = this.ctx.createGain();
+                const masterEqChain = this.createEqNodeChain(this.master.eq);
+
+                const limiter = this.ctx.createDynamicsCompressor();
+                limiter.threshold.value = -1.0;
+                limiter.knee.value = 0.0;
+                limiter.ratio.value = 20.0;
+                limiter.attack.value = 0.002;
+                limiter.release.value = 0.1;
+
+                const splitter = this.ctx.createChannelSplitter(2);
+                const gainL = this.ctx.createGain();
+                const gainR = this.ctx.createGain();
+                gainL.gain.value = faderToGain(this.master.faderL);
+                gainR.gain.value = faderToGain(this.master.faderR);
+
+                const analyserL = this.ctx.createAnalyser();
+                const analyserR = this.ctx.createAnalyser();
+                analyserL.fftSize = 256;
+                analyserR.fftSize = 256;
+                analyserL.smoothingTimeConstant = 0.75;
+                analyserR.smoothingTimeConstant = 0.75;
+
+                const merger = this.ctx.createChannelMerger(2);
+
+                masterSum.connect(masterEqChain.input);
+                masterEqChain.output.connect(limiter);
+                limiter.connect(splitter);
+
+                splitter.connect(gainL, 0);
+                gainL.connect(analyserL);
+                gainL.connect(merger, 0, 0);
+
+                splitter.connect(gainR, 1);
+                gainR.connect(analyserR);
+                gainR.connect(merger, 0, 1);
+
+                merger.connect(this.ctx.destination);
+
+                this.nodes.master = {
+                    sum: masterSum,
+                    eq: masterEqChain,
+                    limiter,
+                    gainL,
+                    gainR,
+                    analyserL,
+                    analyserR
+                };
+
+                // 2. Aux FX 1 & Aux FX 2
+                const fx1Bus = this.ctx.createGain();
+                const convolver = this.ctx.createConvolver();
+                convolver.buffer = this.createImpulseResponse(this.fx.revDecay, 2.5);
+                const revToneFilter = this.ctx.createBiquadFilter();
+                revToneFilter.type = 'lowpass';
+                revToneFilter.frequency.value = this.fx.revTone;
+                const revWetGain = this.ctx.createGain();
+                revWetGain.gain.value = this.fx.revWet;
+
+                fx1Bus.connect(convolver);
+                convolver.connect(revToneFilter);
+                revToneFilter.connect(revWetGain);
+                revWetGain.connect(masterSum);
+
+                const fx2Bus = this.ctx.createGain();
+                const delayNode = this.ctx.createDelay(2.0);
+                delayNode.delayTime.value = this.fx.delTime;
+                const delayFb = this.ctx.createGain();
+                delayFb.gain.value = this.fx.delFeedback;
+                const delayFilter = this.ctx.createBiquadFilter();
+                delayFilter.type = 'lowpass';
+                delayFilter.frequency.value = 3000;
+                const delayWetGain = this.ctx.createGain();
+                delayWetGain.gain.value = this.fx.delWet;
+
+                fx2Bus.connect(delayNode);
+                delayNode.connect(delayFilter);
+                delayFilter.connect(delayFb);
+                delayFb.connect(delayNode);
+                delayFilter.connect(delayWetGain);
+                delayWetGain.connect(masterSum);
+
+                this.nodes.fx = {
+                    fx1Bus, convolver, revToneFilter, revWetGain,
+                    fx2Bus, delayNode, delayFb, delayWetGain
+                };
+
+                // 3. Build 16 Input Channel Processing Chains (with 4-Notch Anti-Feedback Bank)
+                this.channels.forEach((ch, idx) => {
+                    const inputNode = this.ctx.createGain();
+                    const phaseNode = this.ctx.createGain();
+                    phaseNode.gain.value = ch.phaseInvert ? -1 : 1;
+
+                    const trimNode = this.ctx.createGain();
+                    trimNode.gain.value = Math.pow(10, ch.gain / 20);
+
+                    // Pre-AFB High-Pass Rumble Guard (85Hz when AFB active)
+                    const afbHpf = this.ctx.createBiquadFilter();
+                    afbHpf.type = 'highpass';
+                    afbHpf.frequency.value = ch.afb.enabled ? 85 : 10;
+                    afbHpf.Q.value = 0.707;
+
+                    // 4 Dynamic Anti-Feedback Notch Filters (Ultra-narrow Q=18)
+                    const afbNotches = ch.afb.notches.map(n => {
+                        const f = this.ctx.createBiquadFilter();
+                        f.type = 'peaking';
+                        f.frequency.value = n.freq;
+                        f.Q.value = n.q;
+                        f.gain.value = (ch.afb.enabled && n.active) ? n.cut : 0;
+                        return f;
+                    });
+
+                    const gateNode = this.ctx.createGain();
+                    gateNode.gain.value = 1.0;
+
+                    const compNode = this.ctx.createDynamicsCompressor();
+                    compNode.threshold.value = ch.comp.enabled ? ch.comp.threshold : 0;
+                    compNode.ratio.value = ch.comp.enabled ? ch.comp.ratio : 1;
+                    compNode.attack.value = ch.comp.attack;
+                    compNode.release.value = ch.comp.release;
+                    compNode.knee.value = 6;
+
+                    const makeupNode = this.ctx.createGain();
+                    makeupNode.gain.value = ch.comp.enabled ? Math.pow(10, ch.comp.makeup / 20) : 1;
+
+                    const eqChain = this.createEqNodeChain(ch.eq);
+
+                    const panNode = this.ctx.createStereoPanner();
+                    panNode.pan.value = ch.pan;
+
+                    const faderNode = this.ctx.createGain();
+                    faderNode.gain.value = faderToGain(ch.fader);
+
+                    const fx1Send = this.ctx.createGain();
+                    fx1Send.gain.value = ch.fx1;
+
+                    const fx2Send = this.ctx.createGain();
+                    fx2Send.gain.value = ch.fx2;
+
+                    const analyser = this.ctx.createAnalyser();
+                    analyser.fftSize = 2048; // High-resolution FFT for accurate feedback frequency detection
+                    analyser.smoothingTimeConstant = 0.65;
+
+                    // Connect Chain: Input -> Phase -> Trim -> AFB HPF -> 4x AFB Notches -> Gate -> Comp -> Makeup -> PEQ -> Pan -> Fader
+                    inputNode.connect(phaseNode);
+                    phaseNode.connect(trimNode);
+                    trimNode.connect(afbHpf);
+                    afbHpf.connect(afbNotches[0]);
+                    afbNotches[0].connect(afbNotches[1]);
+                    afbNotches[1].connect(afbNotches[2]);
+                    afbNotches[2].connect(afbNotches[3]);
+                    afbNotches[3].connect(gateNode);
+
+                    gateNode.connect(compNode);
+                    compNode.connect(makeupNode);
+                    makeupNode.connect(eqChain.input);
+                    eqChain.output.connect(panNode);
+                    panNode.connect(faderNode);
+
+                    faderNode.connect(analyser);
+                    faderNode.connect(masterSum);
+                    faderNode.connect(fx1Send);
+                    faderNode.connect(fx2Send);
+                    fx1Send.connect(fx1Bus);
+                    fx2Send.connect(fx2Bus);
+
+                    this.nodes.tracks[idx] = {
+                        input: inputNode,
+                        phase: phaseNode,
+                        trim: trimNode,
+                        afbHpf,
+                        afbNotches,
+                        gate: gateNode,
+                        comp: compNode,
+                        makeup: makeupNode,
+                        eq: eqChain,
+                        pan: panNode,
+                        fader: faderNode,
+                        fx1Send,
+                        fx2Send,
+                        analyser
+                    };
+                });
+
+                this.updateMuteSoloStates();
+            }
+
+            syncChannelAfbNodes(idx) {
+                if (!this.ctx || !this.nodes.tracks[idx]) return;
+                const ch = this.channels[idx];
+                const node = this.nodes.tracks[idx];
+                const now = this.ctx.currentTime;
+
+                node.afbHpf.frequency.setTargetAtTime(ch.afb.enabled ? 85 : 10, now, 0.015);
+                ch.afb.notches.forEach((n, i) => {
+                    const flt = node.afbNotches[i];
+                    flt.frequency.setTargetAtTime(n.freq, now, 0.01);
+                    flt.Q.setTargetAtTime(n.q, now, 0.01);
+                    flt.gain.setTargetAtTime((ch.afb.enabled && n.active) ? n.cut : 0, now, 0.015);
+                });
+            }
+
+            createEqNodeChain(eqConfig) {
+                const hpf = this.ctx.createBiquadFilter();
+                hpf.type = 'highpass';
+                hpf.frequency.value = eqConfig.hpfOn && !eqConfig.bypass ? eqConfig.hpfFreq : 10;
+                hpf.Q.value = 0.707;
+
+                const filters = eqConfig.bands.map(b => {
+                    const f = this.ctx.createBiquadFilter();
+                    f.type = b.type;
+                    f.frequency.value = b.freq;
+                    f.Q.value = b.q;
+                    f.gain.value = eqConfig.bypass ? 0 : b.gain;
+                    return f;
+                });
+
+                hpf.connect(filters[0]);
+                filters[0].connect(filters[1]);
+                filters[1].connect(filters[2]);
+                filters[2].connect(filters[3]);
+
+                return {
+                    input: hpf,
+                    output: filters[3],
+                    hpf,
+                    filters
+                };
+            }
+
+            syncChannelEqNodes(chIndex) {
+                if (!this.ctx) return;
+                const isMaster = chIndex === 'master';
+                const eqConfig = isMaster ? this.master.eq : this.channels[chIndex].eq;
+                const eqChain = isMaster ? this.nodes.master.eq : this.nodes.tracks[chIndex]?.eq;
+                if (!eqChain) return;
+
+                const now = this.ctx.currentTime;
+                const active = !eqConfig.bypass;
+                eqChain.hpf.frequency.setTargetAtTime(active && eqConfig.hpfOn ? eqConfig.hpfFreq : 10, now, 0.015);
+
+                eqConfig.bands.forEach((b, i) => {
+                    const f = eqChain.filters[i];
+                    f.type = b.type;
+                    f.frequency.setTargetAtTime(b.freq, now, 0.015);
+                    f.Q.setTargetAtTime(b.q, now, 0.015);
+                    f.gain.setTargetAtTime(active ? b.gain : 0, now, 0.015);
+                });
+            }
+
+            createImpulseResponse(duration, decay) {
+                const sampleRate = this.ctx.sampleRate;
+                const length = Math.floor(sampleRate * duration);
+                const impulse = this.ctx.createBuffer(2, length, sampleRate);
+                for (let ch = 0; ch < 2; ch++) {
+                    const data = impulse.getChannelData(ch);
+                    for (let i = 0; i < length; i++) {
+                        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+                    }
+                }
+                return impulse;
+            }
+
+            updateMuteSoloStates() {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const anyChSolo = this.channels.some(c => c.solo);
+                const anyDcaSolo = this.dcas.some(d => d.solo);
+                const anySolo = anyChSolo || anyDcaSolo;
+
+                this.channels.forEach((ch, idx) => {
+                    const node = this.nodes.tracks[idx];
+                    if (!node) return;
+                    const dca = ch.dcaGroup > 0 ? this.dcas[ch.dcaGroup - 1] : null;
+                    const dcaMuted = dca ? dca.mute : false;
+                    const dcaSoloed = dca ? dca.solo : false;
+                    const dcaGain = dca ? faderToGain(dca.fader) : 1.0;
+
+                    let audible = true;
+                    if (ch.mute || dcaMuted) audible = false;
+                    else if (anySolo && !(ch.solo || dcaSoloed)) audible = false;
+
+                    const targetGain = audible ? faderToGain(ch.fader) * dcaGain : 0;
+                    node.fader.gain.setTargetAtTime(targetGain, now, 0.015);
+                });
+
+                if (this.nodes.master.gainL && this.nodes.master.gainR) {
+                    const dimMult = this.talkbackActive ? 0.18 : 1.0;
+                    const targetL = this.master.muteL ? 0 : faderToGain(this.master.faderL) * dimMult;
+                    const targetR = this.master.muteR ? 0 : faderToGain(this.master.faderR) * dimMult;
+                    this.nodes.master.gainL.gain.setTargetAtTime(targetL, now, 0.015);
+                    this.nodes.master.gainR.gain.setTargetAtTime(targetR, now, 0.015);
+                }
+            }
+
+            async loadAudioFile(channelIdx, file) {
+                this.initAudioContext();
+                try {
+                    const arrayBuffer = await file.arrayBuffer();
+                    const audioBuffer = await this.ctx.decodeAudioData(arrayBuffer);
+                    this.channels[channelIdx].audioBuffer = audioBuffer;
+                    this.channels[channelIdx].fileName = file.name;
+                    if (this.isPlaying) {
+                        this.stopChannelFile(channelIdx);
+                        this.startChannelFile(channelIdx);
+                    }
+                    return true;
+                } catch (err) {
+                    showToast('Format audio tidak didukung. Gunakan WAV/MP3.', 'warn');
+                    return false;
+                }
+            }
+
+            startChannelFile(idx) {
+                const ch = this.channels[idx];
+                if (!ch.audioBuffer || !this.ctx) return;
+                this.stopChannelFile(idx);
+                const src = this.ctx.createBufferSource();
+                src.buffer = ch.audioBuffer;
+                src.loop = true;
+                src.connect(this.nodes.tracks[idx].input);
+                src.start(0);
+                ch.sourceNode = src;
+            }
+
+            stopChannelFile(idx) {
+                const ch = this.channels[idx];
+                if (ch.sourceNode) {
+                    try { ch.sourceNode.stop(); ch.sourceNode.disconnect(); } catch (e) {}
+                    ch.sourceNode = null;
+                }
+            }
+
+            // ==========================================
+            // PER-CHANNEL INTERNAL / EXTERNAL MIC ROUTING (WITH ANTI-FEEDBACK AEC)
+            // ==========================================
+            async toggleChannelMic(idx) {
+                this.initAudioContext();
+                const ch = this.channels[idx];
+
+                if (ch.micActive) {
+                    this.stopChannelMic(idx);
+                    renderMixerView();
+                    showToast(`${ch.name} Microphone Disconnected`, 'info');
+                    return;
+                }
+
+                try {
+                    const constraints = {
+                        audio: {
+                            deviceId: ch.micDeviceId && ch.micDeviceId !== 'default'
+                                ? { exact: ch.micDeviceId }
+                                : undefined,
+                            echoCancellation: ch.afb.enabled,
+                            noiseSuppression: ch.afb.enabled,
+                            autoGainControl: false
+                        }
+                    };
+                    const stream = await navigator.mediaDevices.getUserMedia(constraints);
+                    await refreshAudioInputDevices(false);
+
+                    const micSrc = this.ctx.createMediaStreamSource(stream);
+                    micSrc.connect(this.nodes.tracks[idx].input);
+
+                    ch.micStream = stream;
+                    ch.micSourceNode = micSrc;
+                    ch.micActive = true;
+
+                    const devObj = this.audioInputDevices.find(d => d.deviceId === ch.micDeviceId);
+                    const devName = devObj ? devObj.label : 'Microphone';
+                    renderMixerView();
+                    showToast(`${ch.name} LIVE: ${devName}${ch.afb.enabled ? ' [AFB ON]' : ''}`, 'success');
+                } catch (err) {
+                    showToast(`Mic access denied or unavailable on ${ch.name}`, 'warn');
+                }
+            }
+
+            stopChannelMic(idx) {
+                const ch = this.channels[idx];
+                if (ch.micSourceNode) {
+                    try { ch.micSourceNode.disconnect(); } catch (e) {}
+                    ch.micSourceNode = null;
+                }
+                if (ch.micStream) {
+                    ch.micStream.getTracks().forEach(t => t.stop());
+                    ch.micStream = null;
+                }
+                ch.micActive = false;
+            }
+
+            async changeChannelMicDevice(idx, deviceId) {
+                const ch = this.channels[idx];
+                ch.micDeviceId = deviceId;
+                if (ch.micActive) {
+                    this.stopChannelMic(idx);
+                    await this.toggleChannelMic(idx);
+                }
+            }
+
+            // ==========================================
+            // 3. 8-CHANNEL BUILT-IN SYNTH GROOVE ENGINE
+            // ==========================================
+            triggerSynthStep(step, time) {
+                if (!this.demoMode || !this.ctx) return;
+
+                if (!this.channels[0].audioBuffer && (step % 4 === 0)) {
+                    const osc = this.ctx.createOscillator();
+                    const g = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(140, time);
+                    osc.frequency.exponentialRampToValueAtTime(38, time + 0.14);
+                    g.gain.setValueAtTime(0.9, time);
+                    g.gain.exponentialRampToValueAtTime(0.001, time + 0.3);
+                    osc.connect(g); g.connect(this.nodes.tracks[0].input);
+                    osc.start(time); osc.stop(time + 0.31);
+                }
+
+                if (!this.channels[1].audioBuffer && (step === 4 || step === 12)) {
+                    this.triggerNoise(time, 0.17, 1200, 'bandpass', 0.6, 1);
+                }
+
+                if (!this.channels[2].audioBuffer && (step % 2 === 0)) {
+                    const dur = step % 4 === 2 ? 0.08 : 0.035;
+                    this.triggerNoise(time, dur, 8000, 'highpass', step % 4 === 2 ? 0.3 : 0.14, 2);
+                }
+
+                if (!this.channels[3].audioBuffer && (step === 7 || step === 14)) {
+                    const osc = this.ctx.createOscillator();
+                    const g = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(420, time);
+                    g.gain.setValueAtTime(0.32, time);
+                    g.gain.exponentialRampToValueAtTime(0.001, time + 0.07);
+                    osc.connect(g); g.connect(this.nodes.tracks[3].input);
+                    osc.start(time); osc.stop(time + 0.08);
+                }
+
+                if (!this.channels[4].audioBuffer) {
+                    const notes = [55, null, 55, 65.41, null, 55, 73.42, null, 55, null, 82.41, 73.42, 65.41, null, 49, null];
+                    const f = notes[step];
+                    if (f) {
+                        const osc = this.ctx.createOscillator();
+                        const flt = this.ctx.createBiquadFilter();
+                        const g = this.ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(f, time);
+                        flt.type = 'lowpass';
+                        flt.frequency.setValueAtTime(520, time);
+                        flt.frequency.exponentialRampToValueAtTime(120, time + 0.22);
+                        g.gain.setValueAtTime(0.45, time);
+                        g.gain.exponentialRampToValueAtTime(0.001, time + 0.24);
+                        osc.connect(flt); flt.connect(g); g.connect(this.nodes.tracks[4].input);
+                        osc.start(time); osc.stop(time + 0.25);
+                    }
+                }
+
+                if (!this.channels[5].audioBuffer && step === 0) {
+                    [220, 261.63, 329.63, 392].forEach(freq => {
+                        const osc = this.ctx.createOscillator();
+                        const g = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, time);
+                        g.gain.setValueAtTime(0.001, time);
+                        g.gain.linearRampToValueAtTime(0.09, time + 0.25);
+                        g.gain.exponentialRampToValueAtTime(0.001, time + 1.8);
+                        osc.connect(g); g.connect(this.nodes.tracks[5].input);
+                        osc.start(time); osc.stop(time + 1.85);
+                    });
+                }
+
+                if (!this.channels[6].audioBuffer && (step % 2 === 1)) {
+                    const arp = [440, 523.25, 659.25, 783.99, 659.25, 523.25, 440, 392];
+                    const f = arp[(step >> 1) % arp.length];
+                    const osc = this.ctx.createOscillator();
+                    const g = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(f, time);
+                    g.gain.setValueAtTime(0.14, time);
+                    g.gain.exponentialRampToValueAtTime(0.001, time + 0.14);
+                    osc.connect(g); g.connect(this.nodes.tracks[6].input);
+                    osc.start(time); osc.stop(time + 0.15);
+                }
+
+                if (!this.channels[7].audioBuffer && step === 10) {
+                    [329.63, 392.0, 493.88].forEach(f => {
+                        const osc = this.ctx.createOscillator();
+                        const g = this.ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(f, time);
+                        g.gain.setValueAtTime(0.07, time);
+                        g.gain.exponentialRampToValueAtTime(0.001, time + 0.25);
+                        osc.connect(g); g.connect(this.nodes.tracks[7].input);
+                        osc.start(time); osc.stop(time + 0.26);
+                    });
+                }
+            }
+
+            triggerNoise(time, dur, freq, type, level, chIdx) {
+                const len = Math.floor(this.ctx.sampleRate * dur);
+                const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+                const src = this.ctx.createBufferSource();
+                src.buffer = buf;
+                const flt = this.ctx.createBiquadFilter();
+                flt.type = type; flt.frequency.value = freq;
+                const g = this.ctx.createGain();
+                g.gain.setValueAtTime(level, time);
+                g.gain.exponentialRampToValueAtTime(0.001, time + dur);
+                src.connect(flt); flt.connect(g); g.connect(this.nodes.tracks[chIdx].input);
+                src.start(time); src.stop(time + dur);
+            }
+
+            scheduler() {
+                const stepDur = (60.0 / this.bpm) / 4;
+                while (this.nextNoteTime < this.ctx.currentTime + 0.1) {
+                    this.triggerSynthStep(this.stepIndex, this.nextNoteTime);
+                    this.nextNoteTime += stepDur;
+                    this.stepIndex = (this.stepIndex + 1) % 16;
+                }
+            }
+
+            play() {
+                this.initAudioContext();
+                if (this.isPlaying) return;
+                this.isPlaying = true;
+                this.channels.forEach((ch, idx) => {
+                    if (ch.audioBuffer) this.startChannelFile(idx);
+                });
+                this.nextNoteTime = this.ctx.currentTime + 0.05;
+                this.schedulerTimer = setInterval(() => this.scheduler(), 25);
+            }
+
+            pause() {
+                if (!this.isPlaying) return;
+                this.isPlaying = false;
+                clearInterval(this.schedulerTimer);
+                this.channels.forEach((_, idx) => this.stopChannelFile(idx));
+            }
+
+            stop() {
+                this.pause();
+                this.stepIndex = 0;
+            }
+        }
+
+        const engine = new Console16Engine();
+
+        // ==========================================
+        // 4. UI RENDERERS: MIXER, MASTER L/R, EQ, FX
+        // ==========================================
+        const LED_COUNT = 18;
+
+        function createLedColumnHTML(idPrefix) {
+            let leds = '';
+            for (let i = LED_COUNT - 1; i >= 0; i--) {
+                let bg = 'bg-emerald-950/60';
+                if (i >= 15) bg = 'bg-rose-950/60';
+                else if (i >= 12) bg = 'bg-amber-950/60';
+                leds += `<div id="${idPrefix}-led-${i}" class="w-full h-[5px] rounded-[1px] ${bg}"></div>`;
+            }
+            return `<div class="flex flex-col gap-[2px] w-2.5 bg-black/85 p-[2px] rounded border border-slate-800">${leds}</div>`;
+        }
+
+        function createKnobHTML({ id, label, min, max, value, unit = '', styleClass = '', sizeClass = '', formatFn = null }) {
+            const norm = (value - min) / (max - min);
+            const deg = -135 + norm * 270;
+            const display = formatFn ? formatFn(value) : `${value > 0.05 && min < 0 ? '+' : ''}${Number(value).toFixed(1)}${unit}`;
+            return `
+                <div class="flex flex-col items-center gap-0.5 select-none">
+                    <span class="text-[9px] font-bold tracking-wider text-slate-400 uppercase">${label}</span>
+                    <div class="knob-container ${sizeClass} ${styleClass}"
+                         data-knob-id="${id}"
+                         data-min="${min}"
+                         data-max="${max}"
+                         data-value="${value}"
+                         data-default="${value}"
+                         data-unit="${unit}">
+                        <div class="knob-dial" style="transform: rotate(${deg}deg)">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <span id="val-${id}" class="text-[9px] font-mono text-slate-300 bg-slate-950/90 px-1 rounded border border-slate-800/80 min-w-[42px] text-center">${display}</span>
+                </div>
+            `;
+        }
+
+        // --- Render 16 Input Channels & Independent Master L / Master R ---
+        function renderMixerView() {
+            const grid = document.getElementById('channels-grid');
+            grid.innerHTML = '';
+
+            if (engine.currentBank === 'dca') {
+                grid.className = 'grid grid-cols-2 sm:grid-cols-4 gap-3 min-w-[540px] max-w-[780px]';
+                engine.dcas.forEach((dca, dIdx) => {
+                    const memberNames = engine.channels
+                        .filter(c => c.dcaGroup === dca.id)
+                        .map(c => c.name.replace(' ', ''))
+                        .join(', ') || 'None';
+                    const card = document.createElement('div');
+                    card.className = 'channel-strip rounded-xl p-3 flex flex-col justify-between gap-2.5 border-amber-800/50';
+                    card.innerHTML = `
+                        <div class="flex flex-col gap-1 border-b border-slate-800 pb-2 text-center">
+                            <span class="text-xs font-extrabold font-mono text-amber-400">${dca.name} MASTER</span>
+                            <input type="text" value="${dca.label}" onchange="engine.dcas[${dIdx}].label = this.value"
+                                   style="border-top: 3px solid ${dca.color}"
+                                   class="bg-slate-950 text-center text-xs font-bold text-slate-100 py-1 px-1.5 rounded border border-slate-800 uppercase">
+                            <div class="text-[9px] font-mono text-slate-400 bg-slate-950/70 px-1.5 py-1 rounded truncate" title="${memberNames}">
+                                CH: ${memberNames}
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button onclick="toggleDcaMute(${dIdx})" class="hw-btn btn-mute ${dca.mute ? 'active' : ''} py-1.5 rounded text-xs font-extrabold text-slate-300">MUTE</button>
+                            <button onclick="toggleDcaSolo(${dIdx})" class="hw-btn btn-solo ${dca.solo ? 'active' : ''} py-1.5 rounded text-xs font-extrabold text-slate-300">SOLO</button>
+                        </div>
+                        <div class="flex flex-col items-center gap-1.5 bg-[#101115] p-2 rounded-lg border border-slate-800/90">
+                            <div class="flex items-center justify-center gap-2 w-full">
+                                <div class="flex flex-col justify-between h-[175px] text-[8px] font-mono text-slate-500 text-right">
+                                    <span class="text-rose-400">+10</span>
+                                    <span class="text-slate-200 font-bold">0</span>
+                                    <span>-6</span>
+                                    <span>-18</span>
+                                    <span>-36</span>
+                                    <span>-∞</span>
+                                </div>
+                                <div class="fader-well" data-fader-id="dca${dIdx}" data-value="${dca.fader}" data-default="0.76">
+                                    <div class="fader-slot"></div>
+                                    <div class="fader-cap" style="bottom: ${dca.fader * 145 + 20}px"></div>
+                                </div>
+                            </div>
+                            <span id="fader-val-dca${dIdx}" class="text-[10px] font-mono font-bold text-amber-300 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800 w-full text-center">
+                                ${faderToDbString(dca.fader)}
+                            </span>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+                renderMasterStrips();
+                bindVerticalFaders();
+                return;
+            }
+
+            if (engine.currentBank === 'all') {
+                grid.className = 'grid grid-cols-16 gap-2 min-w-[1860px]';
+            } else {
+                grid.className = 'grid grid-cols-8 gap-2 min-w-[920px]';
+            }
+
+            engine.channels.forEach((ch, idx) => {
+                if (engine.currentBank === '1-8' && idx >= 8) return;
+                if (engine.currentBank === '9-16' && idx < 8) return;
+
+                const isSelected = engine.selectedChannel === idx;
+                const lockedCount = ch.afb.notches.filter(n => n.active).length;
+                const strip = document.createElement('div');
+                strip.className = `channel-strip ${isSelected ? 'selected-strip' : ''} rounded-xl p-2 flex flex-col justify-between gap-2`;
+                strip.innerHTML = `
+                    <!-- Scribble Strip & Select Button -->
+                    <div class="flex flex-col gap-1 border-b border-slate-800 pb-1.5">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] font-bold font-mono text-slate-300">${ch.name}</span>
+                            <button onclick="selectChannelForEq(${idx})" class="btn-sel ${isSelected ? 'active' : ''} hw-btn px-2 py-0.5 rounded text-[9px] font-extrabold tracking-wider text-slate-300" title="Select Channel for EQ">
+                                SEL
+                            </button>
+                        </div>
+                        <input type="text" value="${ch.label}" onchange="engine.channels[${idx}].label = this.value; updateSelectedBadge();"
+                               style="border-top: 2px solid ${ch.color}"
+                               class="bg-slate-950 text-center text-[10px] font-bold text-slate-100 py-1 px-1 rounded border border-slate-800 focus:outline-none uppercase">
+                        <label class="hw-btn cursor-pointer rounded px-1.5 py-0.5 flex items-center justify-between text-[9px] text-slate-400 hover:text-cyan-300" title="Load WAV/MP3 Audio">
+                            <span id="file-label-${idx}" class="truncate max-w-[72px] font-mono">${ch.fileName}</span>
+                            <svg class="w-3 h-3 shrink-0 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                            <input type="file" accept="audio/*" class="hidden" onchange="handleFileUpload(${idx}, this)">
+                        </label>
+                    </div>
+
+                    <!-- Mini Real-Time Spectrum Analyzer (RTA) & Oscilloscope OLED Display -->
+                    <div onclick="cycleStripScopeMode()"
+                         class="relative w-full h-[46px] bg-[#06070a] rounded-lg border border-slate-800/90 overflow-hidden cursor-pointer shadow-inner group"
+                         title="Real-Time Spectrum & Oscilloscope (${ch.name}) — Click to switch mode">
+                        <canvas id="strip-scope-${idx}" class="w-full h-full block"></canvas>
+                        <div class="absolute top-0.5 left-1 right-1 flex items-center justify-between pointer-events-none text-[7px] font-mono tracking-wider opacity-80 group-hover:opacity-100">
+                            <span style="color: ${ch.color}" class="font-bold">RTA</span>
+                            <span class="text-slate-400 uppercase" id="strip-scope-tag-${idx}">${engine.stripScopeMode === 'both' ? 'RTA+OSC' : engine.stripScopeMode}</span>
+                            <span class="text-cyan-300 font-bold">OSC</span>
+                        </div>
+                    </div>
+
+                    <!-- Per-Channel Internal / External Mic Selector, Anti-Feedback (AFB) & YouTube Route -->
+                    <div class="flex flex-col gap-1 bg-slate-950/80 p-1.5 rounded-lg border border-slate-800/90">
+                        <select onchange="engine.changeChannelMicDevice(${idx}, this.value)"
+                                class="w-full bg-slate-900 border border-slate-700/80 rounded px-1 py-0.5 text-[9px] font-mono text-amber-200 focus:outline-none truncate"
+                                title="Select Internal or External Mic for ${ch.name}">
+                            ${engine.audioInputDevices.map(dev => `
+                                <option value="${dev.deviceId}" ${ch.micDeviceId === dev.deviceId ? 'selected' : ''}>
+                                    ${dev.label}
+                                </option>
+                            `).join('')}
+                        </select>
+                        <div class="grid grid-cols-2 gap-1">
+                            <button onclick="engine.toggleChannelMic(${idx})"
+                                    class="btn-mic ${ch.micActive ? 'active' : ''} hw-btn py-0.5 rounded text-[9px] font-extrabold tracking-wider text-slate-300 flex items-center justify-center gap-0.5"
+                                    title="Toggle Mic Input on ${ch.name}">
+                                <span>${ch.micActive ? 'MIC ON' : 'MIC'}</span>
+                            </button>
+                            <button id="btn-strip-afb-${idx}" onclick="toggleChannelAfb(${idx})"
+                                    class="btn-afb ${ch.afb.enabled ? 'active' : ''} hw-btn py-0.5 rounded text-[9px] font-extrabold tracking-wider text-teal-300 flex items-center justify-center gap-1"
+                                    title="Toggle Anti-Feedback Suppressor (4x Auto-Notch + Echo Cancel)">
+                                <span>AFB</span>
+                                <span id="afb-dot-${idx}" class="w-1.5 h-1.5 rounded-full ${lockedCount > 0 ? 'bg-amber-300 shadow-[0_0_5px_#fcd34d]' : 'bg-teal-950'}"></span>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1">
+                            <button onclick="resetChannelAfb(${idx})"
+                                    class="hw-btn py-0.5 rounded text-[8px] font-mono font-bold text-slate-400 hover:text-amber-300"
+                                    title="Reset Anti-Feedback Notch Filters">
+                                RST (${lockedCount})
+                            </button>
+                            <button onclick="openYouTubeDeck(${idx})"
+                                    class="btn-yt ${engine.yt.active && engine.yt.channelIdx === idx ? 'active' : ''} hw-btn py-0.5 rounded text-[9px] font-extrabold tracking-wider text-rose-300"
+                                    title="Play YouTube Music on ${ch.name}">
+                                YT
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Preamp Controls: +48V Phantom, Phase Polarity (Ø) & DCA Group -->
+                    <div class="grid grid-cols-3 gap-1">
+                        <button onclick="toggleChannel48V(${idx})" class="btn-48v ${ch.phantom48v ? 'active' : ''} hw-btn py-0.5 rounded text-[8px] font-mono font-extrabold text-slate-400" title="48V Phantom Power">48V</button>
+                        <button onclick="toggleChannelPhase(${idx})" class="btn-phase ${ch.phaseInvert ? 'active' : ''} hw-btn py-0.5 rounded text-[9px] font-mono font-extrabold text-slate-400" title="Phase Polarity Invert (180°)">&Oslash;</button>
+                        <button onclick="cycleChannelDca(${idx})" class="hw-btn py-0.5 rounded text-[8px] font-mono font-extrabold ${ch.dcaGroup > 0 ? 'text-amber-300 border-amber-700/60' : 'text-slate-500'}" title="Assign to DCA Group (1-4)">
+                            ${ch.dcaGroup > 0 ? 'DCA' + ch.dcaGroup : 'DCA-'}
+                        </button>
+                    </div>
+
+                    <!-- Gain Trim, Dynamics & PEQ Shortcuts -->
+                    <div class="flex items-center justify-around bg-slate-900/50 py-1.5 px-1 rounded-lg border border-slate-800/70">
+                        ${createKnobHTML({ id: `ch${idx}-gain`, label: 'GAIN', min: -18, max: 18, value: ch.gain, unit: 'dB', styleClass: 'knob-gain' })}
+                        <div class="flex flex-col items-center gap-1">
+                            <button onclick="openChannelDynDirect(${idx})" class="hw-btn px-1.5 py-0.5 rounded text-[8px] font-mono font-bold ${ch.comp.enabled || ch.gate.enabled || ch.afb.enabled ? 'text-orange-400 border-orange-700/60' : 'text-slate-400'}" title="Open Anti-Feedback, Gate & Compressor">
+                                DYN
+                            </button>
+                            <button onclick="openChannelEqDirect(${idx})" class="hw-btn px-1.5 py-0.5 rounded text-[8px] font-mono font-bold ${!ch.eq.bypass ? 'text-emerald-400 border-emerald-700/60' : 'text-slate-400'}" title="Open 4-Band PEQ">
+                                PEQ
+                            </button>
+                            ${idx % 2 === 0 ? `<button onclick="toggleStereoLinkPair(${idx})" class="hw-btn px-1.5 py-0.5 rounded text-[7px] font-mono font-bold ${ch.stereoLinkNext ? 'btn-link active' : 'text-slate-500'}" title="Stereo Link CH ${idx+1}-${idx+2}">LNK</button>` : `<span class="text-[7px] font-mono text-slate-600">${engine.channels[idx-1].stereoLinkNext ? 'LINKED' : 'MONO'}</span>`}
+                        </div>
+                    </div>
+
+                    <!-- Dual FX Sends (FX1 Reverb & FX2 Delay) -->
+                    <div class="grid grid-cols-2 gap-1 bg-slate-900/50 p-1.5 rounded-lg border border-slate-800/70">
+                        ${createKnobHTML({ id: `ch${idx}-fx1`, label: 'FX1 REV', min: 0, max: 1, value: ch.fx1, styleClass: 'knob-aux', formatFn: v => Math.round(v * 100) + '%' })}
+                        ${createKnobHTML({ id: `ch${idx}-fx2`, label: 'FX2 DLY', min: 0, max: 1, value: ch.fx2, styleClass: 'knob-eq', formatFn: v => Math.round(v * 100) + '%' })}
+                    </div>
+
+                    <!-- Stereo Pan -->
+                    <div class="flex justify-center bg-slate-900/50 py-1 rounded-lg border border-slate-800/70">
+                        ${createKnobHTML({ id: `ch${idx}-pan`, label: 'PAN', min: -1, max: 1, value: ch.pan, styleClass: 'knob-pan', formatFn: formatPan })}
+                    </div>
+
+                    <!-- Mute & Solo -->
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button id="btn-mute-${idx}" onclick="toggleMute(${idx})" class="hw-btn btn-mute ${ch.mute ? 'active' : ''} py-1 rounded text-[11px] font-extrabold text-slate-300">M</button>
+                        <button id="btn-solo-${idx}" onclick="toggleSolo(${idx})" class="hw-btn btn-solo ${ch.solo ? 'active' : ''} py-1 rounded text-[11px] font-extrabold text-slate-300">S</button>
+                    </div>
+
+                    <!-- 100mm Vertical Fader & LED VU Meter -->
+                    <div class="flex flex-col items-center gap-1 bg-[#101115] p-1.5 rounded-lg border border-slate-800/90">
+                        <div class="flex items-center justify-center gap-1.5 w-full">
+                            <div class="flex flex-col justify-between h-[175px] text-[8px] font-mono text-slate-500 text-right">
+                                <span class="text-rose-400">+10</span>
+                                <span class="text-slate-200 font-bold">0</span>
+                                <span>-6</span>
+                                <span>-18</span>
+                                <span>-36</span>
+                                <span>-∞</span>
+                            </div>
+                            <div class="fader-well" data-fader-id="ch${idx}" data-value="${ch.fader}" data-default="0.76">
+                                <div class="fader-slot"></div>
+                                <div class="fader-cap" style="bottom: ${ch.fader * 145 + 20}px"></div>
+                            </div>
+                            ${createLedColumnHTML(`vu-ch-${idx}`)}
+                        </div>
+                        <span id="fader-val-ch${idx}" class="text-[9px] font-mono text-cyan-300 bg-slate-950 px-1 py-0.5 rounded border border-slate-800 w-full text-center">
+                            ${faderToDbString(ch.fader)}
+                        </span>
+                    </div>
+                `;
+                grid.appendChild(strip);
+            });
+
+            renderMasterStrips();
+            bindRotaryKnobs();
+            bindVerticalFaders();
+        }
+
+        // --- Render Independent Master L & Master R Fader Strips ---
+        function renderMasterStrips() {
+            const container = document.getElementById('master-strips-container');
+            const m = engine.master;
+            const isMasterEqSelected = engine.selectedChannel === 'master';
+
+            const buildMasterSide = (side, label, faderVal, muteVal) => `
+                <div class="master-strip rounded-lg p-2 flex flex-col justify-between gap-2 min-w-[106px]">
+                    <div class="flex flex-col gap-1 border-b border-rose-900/40 pb-1.5 text-center">
+                        <div class="flex items-center justify-between">
+                            <span class="screw"></span>
+                            <span class="text-[11px] font-extrabold font-mono text-rose-400">${label}</span>
+                            <span class="screw"></span>
+                        </div>
+                        <div class="bg-rose-950/50 text-[10px] font-bold text-rose-200 py-1 rounded border border-rose-800/50">
+                            ${side === 'L' ? 'LEFT BUS' : 'RIGHT BUS'}
+                        </div>
+                        <button onclick="openChannelEqDirect('master')" class="btn-sel ${isMasterEqSelected ? 'active' : ''} hw-btn py-0.5 rounded text-[9px] font-bold text-slate-300 mt-0.5">
+                            MASTER EQ
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-950/90 p-1.5 rounded border border-slate-800 text-center font-mono">
+                        <div class="text-[8px] text-slate-400">PEAK ${side}</div>
+                        <div id="master-peak-${side.toLowerCase()}" class="text-[11px] font-bold text-emerald-400">-∞ dB</div>
+                    </div>
+
+                    <button id="btn-mute-master-${side.toLowerCase()}" onclick="toggleMasterSideMute('${side}')"
+                            class="hw-btn btn-mute ${muteVal ? 'active' : ''} py-1.5 rounded text-[10px] font-extrabold tracking-wider text-slate-200">
+                        MUTE ${side}
+                    </button>
+
+                    <div class="flex flex-col items-center gap-1 bg-[#101115] p-1.5 rounded-lg border border-rose-950/80">
+                        <div class="flex items-center justify-center gap-1.5 w-full">
+                            <div class="flex flex-col justify-between h-[175px] text-[8px] font-mono text-slate-500 text-right">
+                                <span class="text-rose-400">+10</span>
+                                <span class="text-slate-200 font-bold">0</span>
+                                <span>-6</span>
+                                <span>-18</span>
+                                <span>-36</span>
+                                <span>-∞</span>
+                            </div>
+                            <div class="fader-well master-fader" data-fader-id="master${side}" data-value="${faderVal}" data-default="0.76">
+                                <div class="fader-slot"></div>
+                                <div class="fader-cap" style="bottom: ${faderVal * 145 + 20}px"></div>
+                            </div>
+                            ${createLedColumnHTML(`vu-master-${side}`)}
+                        </div>
+                        <span id="fader-val-master${side}" class="text-[10px] font-mono font-bold text-rose-300 bg-slate-950 px-1 py-0.5 rounded border border-slate-800 w-full text-center">
+                            ${faderToDbString(faderVal)}
+                        </span>
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML =
+                buildMasterSide('L', 'MASTER L', m.faderL, m.muteL) +
+                buildMasterSide('R', 'MASTER R', m.faderR, m.muteR);
+        }
+
+        // ==========================================
+        // 5. DEDICATED PER-CHANNEL PARAMETRIC EQ VIEW
+        // ==========================================
+        function renderEqView() {
+            const selectorBar = document.getElementById('eq-channel-selector-bar');
+            selectorBar.innerHTML = '';
+
+            engine.channels.forEach((ch, idx) => {
+                const active = engine.selectedChannel === idx;
+                const btn = document.createElement('button');
+                btn.className = `hw-btn px-2 py-1.5 rounded text-[10px] font-mono font-bold truncate ${active ? 'nav-tab active' : 'text-slate-300 hover:text-cyan-300'}`;
+                btn.textContent = `CH${idx + 1}`;
+                btn.title = `${ch.name} - ${ch.label}`;
+                btn.onclick = () => selectChannelForEq(idx);
+                selectorBar.appendChild(btn);
+            });
+
+            const mBtn = document.createElement('button');
+            const mActive = engine.selectedChannel === 'master';
+            mBtn.className = `hw-btn px-2 py-1.5 rounded text-[10px] font-mono font-extrabold ${mActive ? 'bg-rose-600 border-rose-300 text-white' : 'text-rose-300 border-rose-900/60'}`;
+            mBtn.textContent = 'MST L/R';
+            mBtn.onclick = () => selectChannelForEq('master');
+            selectorBar.appendChild(mBtn);
+
+            const isMaster = engine.selectedChannel === 'master';
+            const eqObj = isMaster ? engine.master.eq : engine.channels[engine.selectedChannel].eq;
+            const titleText = isMaster
+                ? 'MASTER STEREO BUS (L & R)'
+                : `${engine.channels[engine.selectedChannel].name} — ${engine.channels[engine.selectedChannel].label}`;
+
+            document.getElementById('eq-active-title').textContent = titleText;
+            const bypassBtn = document.getElementById('btn-eq-bypass');
+            bypassBtn.textContent = eqObj.bypass ? 'EQ BYPASSED' : 'EQ ACTIVE';
+            bypassBtn.className = `hw-btn px-3 py-1 rounded text-xs font-bold ${eqObj.bypass ? 'btn-mute active' : 'text-emerald-400'}`;
+
+            const bandsContainer = document.getElementById('eq-bands-controls');
+            bandsContainer.innerHTML = `
+                <div class="channel-strip rounded-xl p-3 flex flex-col justify-between gap-2 border-purple-900/40">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+                        <span class="text-xs font-bold font-mono text-purple-400">HPF (LOW CUT)</span>
+                        <button onclick="toggleEqHpf()" class="btn-hpf ${eqObj.hpfOn ? 'active' : ''} hw-btn px-2.5 py-0.5 rounded text-[10px] font-bold text-slate-300">
+                            ${eqObj.hpfOn ? 'ON' : 'OFF'}
+                        </button>
+                    </div>
+                    <div class="flex justify-center py-2">
+                        ${createKnobHTML({
+                            id: 'eq-hpfFreq', label: 'CUTOFF FREQ', min: 20, max: 400, value: eqObj.hpfFreq,
+                            styleClass: 'knob-aux', sizeClass: 'knob-lg', formatFn: formatFreq
+                        })}
+                    </div>
+                    <p class="text-[10px] text-center text-slate-400 font-mono">12dB/oct Butterworth</p>
+                </div>
+            `;
+
+            const styleClasses = ['knob-b1', 'knob-b2', 'knob-b3', 'knob-b4'];
+            eqObj.bands.forEach((b, bIdx) => {
+                const card = document.createElement('div');
+                card.className = 'channel-strip rounded-xl p-3 flex flex-col justify-between gap-2';
+                card.style.borderTop = `2px solid ${b.color}`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+                        <span class="text-xs font-bold font-mono" style="color: ${b.color}">${b.name}</span>
+                        <span class="text-[9px] font-mono text-slate-400 uppercase">${b.type}</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1 py-1">
+                        ${createKnobHTML({
+                            id: `eq-b${bIdx}-gain`, label: 'GAIN', min: -18, max: 18, value: b.gain,
+                            unit: 'dB', styleClass: styleClasses[bIdx]
+                        })}
+                        ${createKnobHTML({
+                            id: `eq-b${bIdx}-freq`, label: 'FREQ',
+                            min: bIdx === 0 ? 30 : (bIdx === 1 ? 150 : (bIdx === 2 ? 700 : 2000)),
+                            max: bIdx === 0 ? 450 : (bIdx === 1 ? 2500 : (bIdx === 2 ? 8500 : 18000)),
+                            value: b.freq, styleClass: styleClasses[bIdx], formatFn: formatFreq
+                        })}
+                        ${createKnobHTML({
+                            id: `eq-b${bIdx}-q`, label: 'Q / BW', min: 0.3, max: 8.0, value: b.q,
+                            styleClass: styleClasses[bIdx], formatFn: v => v.toFixed(2)
+                        })}
+                    </div>
+                `;
+                bandsContainer.appendChild(card);
+            });
+
+            bindRotaryKnobs();
+            drawEqGraph();
+        }
+
+        // --- Render FX & DSP Rack View ---
+        function renderFxRackView() {
+            const fx1 = document.getElementById('fx1-knobs');
+            const fx2 = document.getElementById('fx2-knobs');
+            fx1.innerHTML = `
+                ${createKnobHTML({ id: 'dsp-revDecay', label: 'DECAY', min: 0.5, max: 5.0, value: engine.fx.revDecay, unit: 's', styleClass: 'knob-aux', sizeClass: 'knob-lg' })}
+                ${createKnobHTML({ id: 'dsp-revTone', label: 'DAMPING', min: 1000, max: 12000, value: engine.fx.revTone, styleClass: 'knob-aux', sizeClass: 'knob-lg', formatFn: formatFreq })}
+                ${createKnobHTML({ id: 'dsp-revWet', label: 'RETURN', min: 0, max: 1, value: engine.fx.revWet, styleClass: 'knob-aux', sizeClass: 'knob-lg', formatFn: v => Math.round(v * 100) + '%' })}
+            `;
+            fx2.innerHTML = `
+                ${createKnobHTML({ id: 'dsp-delTime', label: 'TIME', min: 0.08, max: 1.0, value: engine.fx.delTime, unit: 's', styleClass: 'knob-eq', sizeClass: 'knob-lg' })}
+                ${createKnobHTML({ id: 'dsp-delFb', label: 'FEEDBACK', min: 0, max: 0.85, value: engine.fx.delFeedback, styleClass: 'knob-eq', sizeClass: 'knob-lg', formatFn: v => Math.round(v * 100) + '%' })}
+                ${createKnobHTML({ id: 'dsp-delWet', label: 'RETURN', min: 0, max: 1, value: engine.fx.delWet, styleClass: 'knob-eq', sizeClass: 'knob-lg', formatFn: v => Math.round(v * 100) + '%' })}
+            `;
+            bindRotaryKnobs();
+        }
+
+        // ==========================================
+        // 6. INTERACTIVE EQ GRAPH & FFT SPECTRUM CANVAS
+        // ==========================================
+        const eqCanvas = document.getElementById('eq-canvas');
+        const eqCtx = eqCanvas.getContext('2d');
+        let draggingEqBand = null;
+
+        function freqToX(freq, width) {
+            const minLog = Math.log10(20);
+            const maxLog = Math.log10(20000);
+            return ((Math.log10(Math.max(20, Math.min(20000, freq))) - minLog) / (maxLog - minLog)) * width;
+        }
+
+        function xToFreq(x, width) {
+            const minLog = Math.log10(20);
+            const maxLog = Math.log10(20000);
+            const norm = Math.max(0, Math.min(1, x / width));
+            return Math.pow(10, minLog + norm * (maxLog - minLog));
+        }
+
+        function gainToY(db, height) {
+            const maxDb = 20;
+            return height / 2 - (db / maxDb) * (height / 2 - 16);
+        }
+
+        function yToGain(y, height) {
+            const maxDb = 20;
+            const db = -((y - height / 2) / (height / 2 - 16)) * maxDb;
+            return Math.max(-18, Math.min(18, db));
+        }
+
+        function drawEqGraph() {
+            if (engine.activeTab !== 'eq') return;
+            const rect = eqCanvas.parentElement.getBoundingClientRect();
+            if (eqCanvas.width !== Math.floor(rect.width) || eqCanvas.height !== Math.floor(rect.height)) {
+                eqCanvas.width = Math.floor(rect.width);
+                eqCanvas.height = Math.floor(rect.height);
+            }
+
+            const w = eqCanvas.width;
+            const h = eqCanvas.height;
+            eqCtx.clearRect(0, 0, w, h);
+
+            const gridFreqs = [30, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 16000];
+            eqCtx.strokeStyle = '#1e222b';
+            eqCtx.lineWidth = 1;
+            eqCtx.font = '10px "JetBrains Mono", monospace';
+            eqCtx.fillStyle = '#64748b';
+
+            gridFreqs.forEach(f => {
+                const x = freqToX(f, w);
+                eqCtx.beginPath();
+                eqCtx.moveTo(x, 0);
+                eqCtx.lineTo(x, h);
+                eqCtx.stroke();
+                const lbl = f >= 1000 ? `${f / 1000}k` : `${f}`;
+                eqCtx.fillText(lbl, x + 3, h - 6);
+            });
+
+            [-15, -10, -5, 0, 5, 10, 15].forEach(db => {
+                const y = gainToY(db, h);
+                eqCtx.strokeStyle = db === 0 ? '#334155' : '#1a1e26';
+                eqCtx.lineWidth = db === 0 ? 1.5 : 1;
+                eqCtx.beginPath();
+                eqCtx.moveTo(0, y);
+                eqCtx.lineTo(w, y);
+                eqCtx.stroke();
+                if (db !== 0) {
+                    eqCtx.fillText(`${db > 0 ? '+' : ''}${db}dB`, 6, y - 3);
+                }
+            });
+
+            const isMaster = engine.selectedChannel === 'master';
+            const analyser = isMaster
+                ? engine.nodes.master.analyserL
+                : engine.nodes.tracks[engine.selectedChannel]?.analyser;
+
+            if (analyser && engine.ctx) {
+                const freqBins = new Uint8Array(analyser.frequencyBinCount);
+                analyser.getByteFrequencyData(freqBins);
+                const sampleRate = engine.ctx.sampleRate;
+                const nyquist = sampleRate / 2;
+
+                eqCtx.beginPath();
+                eqCtx.moveTo(0, h);
+                for (let i = 1; i < freqBins.length; i++) {
+                    const binFreq = (i / freqBins.length) * nyquist;
+                    if (binFreq < 20 || binFreq > 20000) continue;
+                    const x = freqToX(binFreq, w);
+                    const mag = freqBins[i] / 255;
+                    const y = h - mag * (h * 0.82);
+                    eqCtx.lineTo(x, y);
+                }
+                eqCtx.lineTo(w, h);
+                eqCtx.closePath();
+                eqCtx.fillStyle = 'rgba(6, 182, 212, 0.14)';
+                eqCtx.fill();
+            }
+
+            const eqObj = isMaster ? engine.master.eq : engine.channels[engine.selectedChannel].eq;
+            const eqChain = isMaster ? engine.nodes.master.eq : engine.nodes.tracks[engine.selectedChannel]?.eq;
+
+            const numPoints = 220;
+            const freqs = new Float32Array(numPoints);
+            for (let i = 0; i < numPoints; i++) {
+                freqs[i] = xToFreq((i / (numPoints - 1)) * w, w);
+            }
+
+            const totalMagDb = new Float32Array(numPoints);
+            if (eqChain && !eqObj.bypass) {
+                const magRes = new Float32Array(numPoints);
+                const phaseRes = new Float32Array(numPoints);
+
+                if (eqObj.hpfOn) {
+                    eqChain.hpf.getFrequencyResponse(freqs, magRes, phaseRes);
+                    for (let i = 0; i < numPoints; i++) totalMagDb[i] += 20 * Math.log10(Math.max(1e-5, magRes[i]));
+                }
+                eqChain.filters.forEach(flt => {
+                    flt.getFrequencyResponse(freqs, magRes, phaseRes);
+                    for (let i = 0; i < numPoints; i++) totalMagDb[i] += 20 * Math.log10(Math.max(1e-5, magRes[i]));
+                });
+            }
+
+            eqCtx.beginPath();
+            for (let i = 0; i < numPoints; i++) {
+                const x = (i / (numPoints - 1)) * w;
+                const y = gainToY(totalMagDb[i], h);
+                if (i === 0) eqCtx.moveTo(x, y);
+                else eqCtx.lineTo(x, y);
+            }
+            eqCtx.strokeStyle = eqObj.bypass ? '#64748b' : '#22d3ee';
+            eqCtx.lineWidth = 2.5;
+            eqCtx.stroke();
+
+            eqObj.bands.forEach((b, idx) => {
+                const nx = freqToX(b.freq, w);
+                const ny = gainToY(eqObj.bypass ? 0 : b.gain, h);
+
+                eqCtx.beginPath();
+                eqCtx.arc(nx, ny, 9, 0, Math.PI * 2);
+                eqCtx.fillStyle = b.color;
+                eqCtx.fill();
+                eqCtx.lineWidth = 2;
+                eqCtx.strokeStyle = '#ffffff';
+                eqCtx.stroke();
+
+                eqCtx.fillStyle = '#090a0c';
+                eqCtx.font = 'bold 10px Inter, sans-serif';
+                eqCtx.textAlign = 'center';
+                eqCtx.textBaseline = 'middle';
+                eqCtx.fillText(`${idx + 1}`, nx, ny);
+            });
+            eqCtx.textAlign = 'left';
+            eqCtx.textBaseline = 'alphabetic';
+        }
+
+        function handleEqPointerDown(clientX, clientY) {
+            const rect = eqCanvas.getBoundingClientRect();
+            const mx = clientX - rect.left;
+            const my = clientY - rect.top;
+            const isMaster = engine.selectedChannel === 'master';
+            const eqObj = isMaster ? engine.master.eq : engine.channels[engine.selectedChannel].eq;
+
+            eqObj.bands.forEach((b, idx) => {
+                const nx = freqToX(b.freq, eqCanvas.width);
+                const ny = gainToY(b.gain, eqCanvas.height);
+                if (Math.hypot(mx - nx, my - ny) <= 20) {
+                    draggingEqBand = idx;
+                }
+            });
+        }
+
+        function handleEqPointerMove(clientX, clientY) {
+            if (draggingEqBand === null) return;
+            const rect = eqCanvas.getBoundingClientRect();
+            const mx = clientX - rect.left;
+            const my = clientY - rect.top;
+
+            const isMaster = engine.selectedChannel === 'master';
+            const eqObj = isMaster ? engine.master.eq : engine.channels[engine.selectedChannel].eq;
+            const band = eqObj.bands[draggingEqBand];
+
+            const minFreqs = [30, 150, 700, 2000];
+            const maxFreqs = [450, 2500, 8500, 18000];
+            band.freq = Math.max(minFreqs[draggingEqBand], Math.min(maxFreqs[draggingEqBand], xToFreq(mx, eqCanvas.width)));
+            band.gain = Math.round(yToGain(my, eqCanvas.height) * 10) / 10;
+
+            engine.syncChannelEqNodes(engine.selectedChannel);
+            renderEqView();
+        }
+
+        eqCanvas.addEventListener('mousedown', (e) => handleEqPointerDown(e.clientX, e.clientY));
+        eqCanvas.addEventListener('touchstart', (e) => {
+            if (e.touches[0]) handleEqPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        window.addEventListener('mousemove', (e) => handleEqPointerMove(e.clientX, e.clientY));
+        window.addEventListener('touchmove', (e) => {
+            if (draggingEqBand !== null && e.touches[0]) handleEqPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        window.addEventListener('mouseup', () => { draggingEqBand = null; });
+        window.addEventListener('touchend', () => { draggingEqBand = null; });
+
+        // ==========================================
+        // 7. KNOB & FADER DRAG BINDINGS
+        // ==========================================
+        function bindRotaryKnobs() {
+            document.querySelectorAll('.knob-container').forEach(knob => {
+                let startY = 0;
+                let startVal = 0;
+                const min = parseFloat(knob.dataset.min);
+                const max = parseFloat(knob.dataset.max);
+                const def = parseFloat(knob.dataset.default);
+                const id = knob.dataset.knobId;
+                const unit = knob.dataset.unit || '';
+
+                const updateKnob = (newVal) => {
+                    newVal = Math.max(min, Math.min(max, newVal));
+                    knob.dataset.value = newVal;
+                    const norm = (newVal - min) / (max - min);
+                    knob.querySelector('.knob-dial').style.transform = `rotate(${-135 + norm * 270}deg)`;
+
+                    let display = '';
+                    if (id.endsWith('-pan')) display = formatPan(newVal);
+                    else if (id.includes('Freq') || id.endsWith('-freq') || id.includes('Tone')) display = formatFreq(newVal);
+                    else if (id.endsWith('-q') || id.endsWith('Ratio')) display = id.endsWith('Ratio') ? newVal.toFixed(1) + ':1' : newVal.toFixed(2);
+                    else if (id.includes('Attack') || id.includes('Release')) display = Math.round(newVal * 1000) + 'ms';
+                    else if (id.includes('fx') || id.includes('Wet') || id.includes('Fb')) display = `${Math.round(newVal * 100)}%`;
+                    else if (id === 'dyn-afbSens') display = `${Math.round(((225 - newVal) / 105) * 100)}%`;
+                    else display = `${newVal > 0.05 && min < 0 ? '+' : ''}${newVal.toFixed(1)}${unit}`;
+
+                    const valEl = document.getElementById(`val-${id}`);
+                    if (valEl) valEl.textContent = display;
+
+                    applyKnobToAudio(id, newVal);
+                };
+
+                const onDown = (e) => {
+                    e.preventDefault();
+                    startY = e.clientY || (e.touches && e.touches[0].clientY);
+                    startVal = parseFloat(knob.dataset.value);
+                    knob.classList.add('active');
+
+                    const onMove = (ev) => {
+                        const y = ev.clientY || (ev.touches && ev.touches[0].clientY);
+                        const delta = (startY - y) * ((max - min) / 140);
+                        updateKnob(startVal + delta);
+                    };
+                    const onUp = () => {
+                        knob.classList.remove('active');
+                        window.removeEventListener('mousemove', onMove);
+                        window.removeEventListener('mouseup', onUp);
+                        window.removeEventListener('touchmove', onMove);
+                        window.removeEventListener('touchend', onUp);
+                    };
+                    window.addEventListener('mousemove', onMove);
+                    window.addEventListener('mouseup', onUp);
+                    window.addEventListener('touchmove', onMove, { passive: false });
+                    window.addEventListener('touchend', onUp);
+                };
+
+                knob.addEventListener('mousedown', onDown);
+                knob.addEventListener('touchstart', onDown, { passive: false });
+                knob.addEventListener('dblclick', () => updateKnob(def));
+            });
+        }
+
+        function applyKnobToAudio(id, val) {
+            const now = engine.ctx ? engine.ctx.currentTime : 0;
+
+            if (id.startsWith('ch')) {
+                const match = id.match(/^ch(\d+)-(.+)$/);
+                if (!match) return;
+                const idx = parseInt(match[1]);
+                const param = match[2];
+                const ch = engine.channels[idx];
+                const node = engine.nodes.tracks[idx];
+
+                if (param === 'gain') {
+                    ch.gain = val;
+                    if (node) node.trim.gain.setTargetAtTime(Math.pow(10, val / 20), now, 0.015);
+                } else if (param === 'fx1') {
+                    ch.fx1 = val;
+                    if (node) node.fx1Send.gain.setTargetAtTime(val, now, 0.015);
+                } else if (param === 'fx2') {
+                    ch.fx2 = val;
+                    if (node) node.fx2Send.gain.setTargetAtTime(val, now, 0.015);
+                } else if (param === 'pan') {
+                    ch.pan = val;
+                    if (node) node.pan.pan.setTargetAtTime(val, now, 0.015);
+                }
+            } else if (id.startsWith('eq-')) {
+                const isMaster = engine.selectedChannel === 'master';
+                const eqObj = isMaster ? engine.master.eq : engine.channels[engine.selectedChannel].eq;
+                if (id === 'eq-hpfFreq') {
+                    eqObj.hpfFreq = val;
+                } else {
+                    const m = id.match(/^eq-b(\d+)-(.+)$/);
+                    if (m) {
+                        const bIdx = parseInt(m[1]);
+                        eqObj.bands[bIdx][m[2]] = val;
+                    }
+                }
+                engine.syncChannelEqNodes(engine.selectedChannel);
+            } else if (id.startsWith('dsp-')) {
+                const param = id.replace('dsp-', '');
+                const fxNodes = engine.nodes.fx;
+                if (param === 'revDecay') {
+                    engine.fx.revDecay = val;
+                    if (fxNodes.convolver && engine.ctx) fxNodes.convolver.buffer = engine.createImpulseResponse(val, 2.5);
+                } else if (param === 'revTone') {
+                    engine.fx.revTone = val;
+                    if (fxNodes.revToneFilter) fxNodes.revToneFilter.frequency.setTargetAtTime(val, now, 0.02);
+                } else if (param === 'revWet') {
+                    engine.fx.revWet = val;
+                    if (fxNodes.revWetGain) fxNodes.revWetGain.gain.setTargetAtTime(val, now, 0.02);
+                } else if (param === 'delTime') {
+                    engine.fx.delTime = val;
+                    if (fxNodes.delayNode) fxNodes.delayNode.delayTime.setTargetAtTime(val, now, 0.02);
+                } else if (param === 'delFb') {
+                    engine.fx.delFeedback = val;
+                    if (fxNodes.delayFb) fxNodes.delayFb.gain.setTargetAtTime(val, now, 0.02);
+                } else if (param === 'delWet') {
+                    engine.fx.delWet = val;
+                    if (fxNodes.delayWetGain) fxNodes.delayWetGain.gain.setTargetAtTime(val, now, 0.02);
+                }
+            } else if (id.startsWith('dyn-')) {
+                const chIdx = engine.selectedChannel === 'master' ? 0 : engine.selectedChannel;
+                const ch = engine.channels[chIdx];
+                const node = engine.nodes.tracks[chIdx];
+                const param = id.replace('dyn-', '');
+                if (param === 'afbSens') ch.afb.sensitivity = val;
+                else if (param === 'gateThresh') ch.gate.threshold = val;
+                else if (param === 'gateRange') ch.gate.range = val;
+                else if (param === 'gateAttack') ch.gate.attack = val;
+                else if (param === 'gateRelease') ch.gate.release = val;
+                else if (param === 'compThresh') {
+                    ch.comp.threshold = val;
+                    if (node && ch.comp.enabled) node.comp.threshold.setTargetAtTime(val, now, 0.015);
+                } else if (param === 'compRatio') {
+                    ch.comp.ratio = val;
+                    if (node && ch.comp.enabled) node.comp.ratio.setTargetAtTime(val, now, 0.015);
+                } else if (param === 'compAttack') {
+                    ch.comp.attack = val;
+                    if (node) node.comp.attack.setTargetAtTime(val, now, 0.015);
+                } else if (param === 'compRelease') {
+                    ch.comp.release = val;
+                    if (node) node.comp.release.setTargetAtTime(val, now, 0.015);
+                } else if (param === 'compMakeup') {
+                    ch.comp.makeup = val;
+                    if (node && ch.comp.enabled) node.makeup.gain.setTargetAtTime(Math.pow(10, val / 20), now, 0.015);
+                }
+                drawDynCurve();
+            }
+        }
+
+        function bindVerticalFaders() {
+            document.querySelectorAll('.fader-well').forEach(fader => {
+                const id = fader.dataset.faderId;
+                const def = parseFloat(fader.dataset.default);
+
+                const applyFaderValue = (pos) => {
+                    pos = Math.max(0, Math.min(1, pos));
+
+                    const updateVisual = (fId, val) => {
+                        const el = document.querySelector(`.fader-well[data-fader-id="${fId}"]`);
+                        if (el) {
+                            el.dataset.value = val;
+                            el.querySelector('.fader-cap').style.bottom = `${val * 145 + 20}px`;
+                        }
+                        const lbl = document.getElementById(`fader-val-${fId}`);
+                        if (lbl) lbl.textContent = faderToDbString(val);
+                    };
+
+                    if (id.startsWith('ch')) {
+                        const idx = parseInt(id.replace('ch', ''));
+                        engine.channels[idx].fader = pos;
+                        updateVisual(id, pos);
+                        if (idx % 2 === 0 && engine.channels[idx].stereoLinkNext) {
+                            engine.channels[idx + 1].fader = pos;
+                            updateVisual(`ch${idx + 1}`, pos);
+                        } else if (idx % 2 === 1 && engine.channels[idx - 1].stereoLinkNext) {
+                            engine.channels[idx - 1].fader = pos;
+                            updateVisual(`ch${idx - 1}`, pos);
+                        }
+                    } else if (id.startsWith('dca')) {
+                        const dIdx = parseInt(id.replace('dca', ''));
+                        engine.dcas[dIdx].fader = pos;
+                        updateVisual(id, pos);
+                    } else if (id === 'masterL' || id === 'masterR') {
+                        if (engine.master.linked) {
+                            engine.master.faderL = pos;
+                            engine.master.faderR = pos;
+                            updateVisual('masterL', pos);
+                            updateVisual('masterR', pos);
+                        } else {
+                            if (id === 'masterL') engine.master.faderL = pos;
+                            else engine.master.faderR = pos;
+                            updateVisual(id, pos);
+                        }
+                    }
+                    engine.updateMuteSoloStates();
+                };
+
+                const fromPointer = (clientY) => {
+                    const rect = fader.getBoundingClientRect();
+                    const pos = ((rect.bottom - 20) - clientY) / (rect.height - 40);
+                    applyFaderValue(pos);
+                };
+
+                const onDown = (e) => {
+                    e.preventDefault();
+                    fromPointer(e.clientY || (e.touches && e.touches[0].clientY));
+                    const onMove = (ev) => fromPointer(ev.clientY || (ev.touches && ev.touches[0].clientY));
+                    const onUp = () => {
+                        window.removeEventListener('mousemove', onMove);
+                        window.removeEventListener('mouseup', onUp);
+                        window.removeEventListener('touchmove', onMove);
+                        window.removeEventListener('touchend', onUp);
+                    };
+                    window.addEventListener('mousemove', onMove);
+                    window.addEventListener('mouseup', onUp);
+                    window.addEventListener('touchmove', onMove, { passive: false });
+                    window.addEventListener('touchend', onUp);
+                };
+
+                fader.addEventListener('mousedown', onDown);
+                fader.addEventListener('touchstart', onDown, { passive: false });
+                fader.addEventListener('dblclick', () => applyFaderValue(def));
+            });
+        }
+
+        // ==========================================
+        // 8. NAVIGATION, BANKING & CHANNEL ACTIONS
+        // ==========================================
+        function switchMenuTab(tabName) {
+            engine.activeTab = tabName;
+            ['mixer', 'dyn', 'eq', 'fx'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('active', t === tabName);
+                const view = document.getElementById(`view-${t}`);
+                if (t === tabName) {
+                    view.classList.remove('hidden');
+                    view.classList.add(t === 'fx' ? 'grid' : 'flex');
+                } else {
+                    view.classList.add('hidden');
+                    view.classList.remove('flex', 'grid');
+                }
+            });
+
+            if (tabName === 'mixer') renderMixerView();
+            if (tabName === 'dyn') renderDynView();
+            if (tabName === 'eq') renderEqView();
+            if (tabName === 'fx') renderFxRackView();
+        }
+
+        function setChannelBank(bank) {
+            engine.currentBank = bank;
+            ['1-8', '9-16', 'all', 'dca'].forEach(b => {
+                const btn = document.getElementById(`bank-btn-${b}`);
+                if (btn) btn.classList.toggle('active', b === bank);
+            });
+            renderMixerView();
+        }
+
+        function cycleStripScopeMode() {
+            const modes = ['both', 'rta', 'osc', 'off'];
+            const labels = {
+                both: 'OLED: RTA + OSC',
+                rta: 'OLED: RTA ONLY',
+                osc: 'OLED: OSC ONLY',
+                off: 'OLED: OFF'
+            };
+            const tagLabels = {
+                both: 'RTA+OSC',
+                rta: 'RTA',
+                osc: 'OSC',
+                off: 'OFF'
+            };
+            const nextIdx = (modes.indexOf(engine.stripScopeMode) + 1) % modes.length;
+            engine.stripScopeMode = modes[nextIdx];
+
+            const btn = document.getElementById('btn-strip-scope-mode');
+            if (btn) btn.textContent = labels[engine.stripScopeMode];
+
+            engine.channels.forEach((_, idx) => {
+                const tag = document.getElementById(`strip-scope-tag-${idx}`);
+                if (tag) tag.textContent = tagLabels[engine.stripScopeMode];
+            });
+        }
+
+        function selectChannelForEq(idx) {
+            engine.selectedChannel = idx;
+            updateSelectedBadge();
+            if (engine.activeTab === 'eq') {
+                renderEqView();
+            } else if (engine.activeTab === 'dyn') {
+                renderDynView();
+            } else if (engine.activeTab === 'mixer') {
+                renderMixerView();
+            }
+        }
+
+        function updateSelectedBadge() {
+            const badge = document.getElementById('mixer-selected-ch-badge');
+            if (!badge) return;
+            if (engine.selectedChannel === 'master') {
+                badge.textContent = 'MASTER L/R';
+            } else {
+                const ch = engine.channels[engine.selectedChannel];
+                badge.textContent = `${ch.name} (${ch.label})`;
+            }
+        }
+
+        function openChannelEqDirect(idx) {
+            engine.selectedChannel = idx;
+            updateSelectedBadge();
+            switchMenuTab('eq');
+        }
+
+        async function handleFileUpload(channelIdx, inputEl) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file) return;
+            const ok = await engine.loadAudioFile(channelIdx, file);
+            if (ok) {
+                const lbl = document.getElementById(`file-label-${channelIdx}`);
+                if (lbl) lbl.textContent = file.name;
+                showToast(`Loaded "${file.name}" into CH ${channelIdx + 1}`, 'success');
+            }
+            inputEl.value = '';
+        }
+
+        function toggleMute(idx) {
+            const ch = engine.channels[idx];
+            ch.mute = !ch.mute;
+            engine.updateMuteSoloStates();
+            const btn = document.getElementById(`btn-mute-${idx}`);
+            if (btn) btn.classList.toggle('active', ch.mute);
+        }
+
+        function toggleSolo(idx) {
+            const ch = engine.channels[idx];
+            ch.solo = !ch.solo;
+            engine.updateMuteSoloStates();
+            const btn = document.getElementById(`btn-solo-${idx}`);
+            if (btn) btn.classList.toggle('active', ch.solo);
+        }
+
+        function toggleChannelAfb(idx) {
+            const ch = engine.channels[idx];
+            ch.afb.enabled = !ch.afb.enabled;
+            engine.syncChannelAfbNodes(idx);
+            if (engine.activeTab === 'dyn') renderDynView();
+            else renderMixerView();
+            showToast(`${ch.name} Anti-Feedback (AFB) ${ch.afb.enabled ? 'ENABLED' : 'BYPASSED'}`, ch.afb.enabled ? 'success' : 'info');
+        }
+
+        function resetChannelAfb(idx) {
+            const ch = engine.channels[idx];
+            ch.afb.notches.forEach(n => {
+                n.active = false;
+                n.cut = -15;
+            });
+            engine.syncChannelAfbNodes(idx);
+            if (engine.activeTab === 'dyn') renderDynView();
+            else renderMixerView();
+            showToast(`${ch.name} Anti-Feedback Notches Reset`, 'info');
+        }
+
+        const afbFreqBuf = new Uint8Array(1024);
+
+        function detectAndSuppressFeedback(ch, idx) {
+            const node = engine.nodes.tracks[idx];
+            if (!node || !node.analyser || !engine.ctx) return;
+
+            node.analyser.getByteFrequencyData(afbFreqBuf);
+            const nyquist = engine.ctx.sampleRate / 2;
+            const binHz = nyquist / afbFreqBuf.length;
+
+            let maxVal = 0;
+            let maxBin = -1;
+            const startBin = Math.max(2, Math.floor(180 / binHz));
+            const endBin = Math.min(afbFreqBuf.length - 2, Math.floor(12000 / binHz));
+
+            for (let b = startBin; b <= endBin; b++) {
+                const v = afbFreqBuf[b];
+                if (v > maxVal && v > afbFreqBuf[b - 1] + 10 && v > afbFreqBuf[b + 1] + 10) {
+                    maxVal = v;
+                    maxBin = b;
+                }
+            }
+
+            if (maxBin > 0 && maxVal >= ch.afb.sensitivity) {
+                const detectedFreq = Math.round(maxBin * binHz);
+                const nowMs = performance.now();
+                if (nowMs - ch.afb.lastTriggerTime > 450) {
+                    ch.afb.lastTriggerTime = nowMs;
+
+                    let targetNotch = ch.afb.notches.find(n => n.active && Math.abs(n.freq - detectedFreq) < 140);
+                    if (targetNotch) {
+                        targetNotch.cut = Math.max(-24, targetNotch.cut - 3);
+                    } else {
+                        targetNotch = ch.afb.notches.find(n => !n.active) || ch.afb.notches[0];
+                        targetNotch.active = true;
+                        targetNotch.freq = detectedFreq;
+                        targetNotch.cut = -15;
+                    }
+
+                    engine.syncChannelAfbNodes(idx);
+                    const dot = document.getElementById(`afb-dot-${idx}`);
+                    if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_5px_#fcd34d]';
+                }
+            }
+        }
+
+        function toggleMasterLink() {
+            engine.master.linked = !engine.master.linked;
+            if (engine.master.linked) {
+                engine.master.faderR = engine.master.faderL;
+                engine.updateMuteSoloStates();
+            }
+            const btn = document.getElementById('btn-master-link');
+            const lbl = document.getElementById('master-link-label');
+            if (btn) btn.classList.toggle('active', engine.master.linked);
+            if (lbl) lbl.textContent = `LINK L/R: ${engine.master.linked ? 'ON' : 'OFF'}`;
+            renderMixerView();
+        }
+
+        function toggleMasterSideMute(side) {
+            if (side === 'L') engine.master.muteL = !engine.master.muteL;
+            else engine.master.muteR = !engine.master.muteR;
+            engine.updateMuteSoloStates();
+            renderMasterStrips();
+            bindVerticalFaders();
+        }
+
+        function toggleEqHpf() {
+            const isMaster = engine.selectedChannel === 'master';
+            const eqObj = isMaster ? engine.master.eq : engine.channels[engine.selectedChannel].eq;
+            eqObj.hpfOn = !eqObj.hpfOn;
+            engine.syncChannelEqNodes(engine.selectedChannel);
+            renderEqView();
+        }
+
+        function toggleChannelEqBypass() {
+            const isMaster = engine.selectedChannel === 'master';
+            const eqObj = isMaster ? engine.master.eq : engine.channels[engine.selectedChannel].eq;
+            eqObj.bypass = !eqObj.bypass;
+            engine.syncChannelEqNodes(engine.selectedChannel);
+            renderEqView();
+        }
+
+        function resetSelectedChannelEq() {
+            const isMaster = engine.selectedChannel === 'master';
+            const fresh = createDefaultEqConfig();
+            if (isMaster) engine.master.eq = fresh;
+            else engine.channels[engine.selectedChannel].eq = fresh;
+            engine.syncChannelEqNodes(engine.selectedChannel);
+            renderEqView();
+            showToast('EQ Reset to Flat (0dB)', 'info');
+        }
+
+        function toggleLimiter() {
+            engine.master.limiter = !engine.master.limiter;
+            const btn = document.getElementById('btn-fx-limiter');
+            if (btn) {
+                btn.classList.toggle('active', engine.master.limiter);
+                btn.textContent = engine.master.limiter ? 'ACTIVE (-1.0 dB)' : 'BYPASSED';
+            }
+            if (engine.nodes.master.limiter && engine.ctx) {
+                engine.nodes.master.limiter.ratio.setValueAtTime(engine.master.limiter ? 20.0 : 1.0, engine.ctx.currentTime);
+            }
+        }
+
+        async function refreshAudioInputDevices(notify = false) {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+            try {
+                if (notify) {
+                    const tempStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    tempStream.getTracks().forEach(t => t.stop());
+                }
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const inputs = devices.filter(d => d.kind === 'audioinput');
+                if (inputs.length > 0) {
+                    engine.audioInputDevices = inputs.map((d, i) => ({
+                        deviceId: d.deviceId || 'default',
+                        label: d.label || `Microphone ${i + 1}`
+                    }));
+                    if (engine.activeTab === 'mixer') renderMixerView();
+                    if (notify) showToast(`Found ${inputs.length} Audio Input Device(s)`, 'success');
+                }
+            } catch (err) {
+                if (notify) showToast('Unable to enumerate microphones', 'warn');
+            }
+        }
+
+        function populateYouTubeChannelSelect() {
+            const sel = document.getElementById('yt-route-select');
+            if (!sel) return;
+            sel.innerHTML = engine.channels.map((ch, i) =>
+                `<option value="${i}" ${engine.yt.channelIdx === i ? 'selected' : ''}>Route to ${ch.name} (${ch.label})</option>`
+            ).join('');
+        }
+
+        function openYouTubeDeck(chIdx = 14) {
+            engine.yt.channelIdx = chIdx;
+            populateYouTubeChannelSelect();
+            const ch = engine.channels[chIdx];
+            document.getElementById('yt-target-ch-label').textContent = `${ch.name} (${ch.label})`;
+            document.getElementById('yt-bridge-ch').textContent = ch.name;
+            document.getElementById('yt-deck-modal').classList.remove('hidden');
+        }
+
+        function closeYouTubeDeck() {
+            document.getElementById('yt-deck-modal').classList.add('hidden');
+        }
+
+        function changeYouTubeTargetChannel(val) {
+            const idx = parseInt(val, 10);
+            if (Number.isNaN(idx)) return;
+            engine.yt.channelIdx = idx;
+            const ch = engine.channels[idx];
+            document.getElementById('yt-target-ch-label').textContent = `${ch.name} (${ch.label})`;
+            document.getElementById('yt-bridge-ch').textContent = ch.name;
+            if (engine.yt.captureSourceNode && engine.nodes.tracks[idx]) {
+                try { engine.yt.captureSourceNode.disconnect(); } catch (e) {}
+                engine.yt.captureSourceNode.connect(engine.nodes.tracks[idx].input);
+            }
+            if (engine.activeTab === 'mixer') renderMixerView();
+        }
+
+        function extractYouTubeId(input) {
+            const trimmed = (input || '').trim();
+            if (!trimmed) return '';
+            if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/,
+                /[?&]v=([a-zA-Z0-9_-]{11})/
+            ];
+            for (const p of patterns) {
+                const m = trimmed.match(p);
+                if (m && m[1]) return m[1];
+            }
+            return '';
+        }
+
+        function loadYouTubeVideoById(videoId, title = 'YouTube Stream') {
+            if (!videoId) {
+                showToast('Masukkan link atau Video ID YouTube yang valid.', 'warn');
+                return;
+            }
+            engine.yt.videoId = videoId;
+            engine.yt.title = title;
+            engine.yt.active = true;
+            const container = document.getElementById('yt-player-container');
+            container.innerHTML = `
+                <iframe class="w-full h-full"
+                        src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&enablejsapi=1"
+                        title="${title}"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+            `;
+            if (engine.activeTab === 'mixer') renderMixerView();
+            showToast(`Playing "${title}" on ${engine.channels[engine.yt.channelIdx].name}`, 'success');
+        }
+
+        function loadYouTubeFromInput() {
+            const raw = document.getElementById('yt-url-input').value;
+            const vid = extractYouTubeId(raw);
+            loadYouTubeVideoById(vid, 'YouTube Track');
+        }
+
+        function quickLoadYouTube(videoId, label) {
+            document.getElementById('yt-url-input').value = `https://youtu.be/${videoId}`;
+            loadYouTubeVideoById(videoId, label);
+        }
+
+        function stopYouTubeDeck() {
+            engine.yt.active = false;
+            engine.yt.videoId = '';
+            const container = document.getElementById('yt-player-container');
+            if (container) {
+                container.innerHTML = '<div class="text-xs text-slate-500 font-mono">YouTube player stopped</div>';
+            }
+            if (engine.yt.captureStream) {
+                engine.yt.captureStream.getTracks().forEach(t => t.stop());
+                engine.yt.captureStream = null;
+            }
+            if (engine.yt.captureSourceNode) {
+                try { engine.yt.captureSourceNode.disconnect(); } catch (e) {}
+                engine.yt.captureSourceNode = null;
+            }
+            const btn = document.getElementById('btn-yt-capture');
+            if (btn) btn.textContent = 'ROUTE TAB AUDIO TO MIXER';
+            if (engine.activeTab === 'mixer') renderMixerView();
+        }
+
+        async function toggleYouTubeTabAudioCapture() {
+            engine.initAudioContext();
+            const btn = document.getElementById('btn-yt-capture');
+
+            if (engine.yt.captureStream) {
+                engine.yt.captureStream.getTracks().forEach(t => t.stop());
+                engine.yt.captureStream = null;
+                if (engine.yt.captureSourceNode) {
+                    try { engine.yt.captureSourceNode.disconnect(); } catch (e) {}
+                    engine.yt.captureSourceNode = null;
+                }
+                if (btn) btn.textContent = 'ROUTE TAB AUDIO TO MIXER';
+                showToast('Tab Audio DSP Bridge Disconnected', 'info');
+                return;
+            }
+
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+                    showToast('Browser tidak mendukung capture audio tab.', 'warn');
+                    return;
+                }
+                const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+                const audioTracks = stream.getAudioTracks();
+                if (!audioTracks || audioTracks.length === 0) {
+                    stream.getTracks().forEach(t => t.stop());
+                    showToast('Centang "Share tab audio" saat memilih tab YouTube.', 'warn');
+                    return;
+                }
+                stream.getVideoTracks().forEach(t => t.stop());
+                const src = engine.ctx.createMediaStreamSource(new MediaStream(audioTracks));
+                src.connect(engine.nodes.tracks[engine.yt.channelIdx].input);
+                engine.yt.captureStream = stream;
+                engine.yt.captureSourceNode = src;
+                if (btn) btn.textContent = 'TAB AUDIO ROUTED ✓';
+                showToast(`Tab Audio routed into ${engine.channels[engine.yt.channelIdx].name}`, 'success');
+            } catch (err) {
+                showToast('Tab audio capture dibatalkan.', 'warn');
+            }
+        }
+
+        // ==========================================
+        // 9. REAL-TIME METERING & ANIMATION LOOP
+        // ==========================================
+        const meterBuf = new Float32Array(256);
+        const stripFreqBuf = new Uint8Array(1024);
+        const stripWaveBuf = new Uint8Array(256);
+
+        function drawChannelMiniScope(ch, idx, analyser) {
+            const canvas = document.getElementById(`strip-scope-${idx}`);
+            if (!canvas) return;
+
+            const rect = canvas.getBoundingClientRect();
+            const targetW = Math.max(80, Math.floor(rect.width));
+            const targetH = Math.max(36, Math.floor(rect.height));
+            if (canvas.width !== targetW || canvas.height !== targetH) {
+                canvas.width = targetW;
+                canvas.height = targetH;
+            }
+
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // Subtle OLED Grid Lines
+            ctx.strokeStyle = 'rgba(51, 65, 85, 0.35)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, h * 0.5);
+            ctx.lineTo(w, h * 0.5);
+            ctx.moveTo(w * 0.33, 0);
+            ctx.lineTo(w * 0.33, h);
+            ctx.moveTo(w * 0.66, 0);
+            ctx.lineTo(w * 0.66, h);
+            ctx.stroke();
+
+            const mode = engine.stripScopeMode;
+            if (mode === 'off') {
+                ctx.fillStyle = '#475569';
+                ctx.font = '8px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText('DISPLAY OFF', w / 2, h / 2 + 3);
+                ctx.textAlign = 'left';
+                return;
+            }
+
+            if (!analyser || !engine.ctx) {
+                // Idle flat oscilloscope baseline
+                ctx.strokeStyle = ch.color;
+                ctx.globalAlpha = 0.45;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(0, h * 0.5);
+                ctx.lineTo(w, h * 0.5);
+                ctx.stroke();
+                ctx.globalAlpha = 1.0;
+                return;
+            }
+
+            // 1. Logarithmic Mini Spectrum Analyzer (RTA Bars)
+            if (mode === 'both' || mode === 'rta') {
+                analyser.getByteFrequencyData(stripFreqBuf);
+                const numBars = 20;
+                const barGap = 1.5;
+                const barW = Math.max(2, (w - (numBars - 1) * barGap) / numBars);
+                const maxBin = stripFreqBuf.length - 1;
+
+                ctx.fillStyle = ch.color;
+                ctx.globalAlpha = mode === 'both' ? 0.38 : 0.85;
+
+                for (let b = 0; b < numBars; b++) {
+                    // Logarithmic bin mapping from ~40Hz to ~16kHz
+                    const normStart = Math.pow(b / numBars, 1.85);
+                    const normEnd = Math.pow((b + 1) / numBars, 1.85);
+                    const binStart = Math.max(1, Math.floor(normStart * maxBin * 0.75));
+                    const binEnd = Math.max(binStart + 1, Math.floor(normEnd * maxBin * 0.75));
+
+                    let peak = 0;
+                    for (let k = binStart; k < binEnd && k <= maxBin; k++) {
+                        if (stripFreqBuf[k] > peak) peak = stripFreqBuf[k];
+                    }
+
+                    const barH = Math.max(1.5, (peak / 255) * (h - 6));
+                    const x = b * (barW + barGap);
+                    const y = h - barH;
+                    ctx.fillRect(x, y, barW, barH);
+                }
+                ctx.globalAlpha = 1.0;
+            }
+
+            // 2. Real-Time Triggered Oscilloscope (Time-Domain Waveform)
+            if (mode === 'both' || mode === 'osc') {
+                analyser.getByteTimeDomainData(stripWaveBuf);
+
+                // Find rising zero-crossing trigger for stable waveform display
+                let triggerIdx = 0;
+                for (let i = 1; i < stripWaveBuf.length / 2; i++) {
+                    if (stripWaveBuf[i - 1] < 128 && stripWaveBuf[i] >= 128) {
+                        triggerIdx = i;
+                        break;
+                    }
+                }
+
+                const samplesToDraw = Math.min(128, stripWaveBuf.length - triggerIdx);
+                ctx.beginPath();
+                for (let i = 0; i < samplesToDraw; i++) {
+                    const sample = (stripWaveBuf[triggerIdx + i] - 128) / 128.0;
+                    const x = (i / (samplesToDraw - 1)) * w;
+                    const y = (h * 0.5) - sample * (h * 0.44);
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = mode === 'both' ? '#e2e8f0' : ch.color;
+                ctx.lineWidth = 1.35;
+                ctx.stroke();
+            }
+        }
+
+        function getAnalyserPeakDb(analyser) {
+            if (!analyser) return -100;
+            analyser.getFloatTimeDomainData(meterBuf);
+            let peak = 0;
+            for (let i = 0; i < meterBuf.length; i++) {
+                const a = Math.abs(meterBuf[i]);
+                if (a > peak) peak = a;
+            }
+            return peak <= 0.00001 ? -100 : 20 * Math.log10(peak);
+        }
+
+        function updateLedColumn(prefix, db) {
+            const norm = Math.max(0, Math.min(1, (db + 54) / 57));
+            const lit = Math.round(norm * LED_COUNT);
+            for (let i = 0; i < LED_COUNT; i++) {
+                const led = document.getElementById(`${prefix}-led-${i}`);
+                if (!led) continue;
+                const on = i < lit;
+                if (i >= 15) led.className = `w-full h-[5px] rounded-[1px] ${on ? 'bg-rose-500 shadow-[0_0_5px_#f43f5e]' : 'bg-rose-950/60'}`;
+                else if (i >= 12) led.className = `w-full h-[5px] rounded-[1px] ${on ? 'bg-amber-400' : 'bg-amber-950/60'}`;
+                else led.className = `w-full h-[5px] rounded-[1px] ${on ? 'bg-emerald-400' : 'bg-emerald-950/60'}`;
+            }
+        }
+
+        function mainAnimationLoop() {
+            if (engine.ctx) {
+                const now = engine.ctx.currentTime;
+                engine.channels.forEach((ch, idx) => {
+                    const node = engine.nodes.tracks[idx];
+                    if (!node) return;
+
+                    if (ch.afb.enabled) {
+                        detectAndSuppressFeedback(ch, idx);
+                    }
+
+                    const peakDb = getAnalyserPeakDb(node.analyser);
+                    if (ch.gate.enabled) {
+                        const isOpen = peakDb >= ch.gate.threshold;
+                        const targetGateGain = isOpen ? 1.0 : Math.pow(10, ch.gate.range / 20);
+                        node.gate.gain.setTargetAtTime(targetGateGain, now, isOpen ? ch.gate.attack : ch.gate.release);
+                    } else {
+                        node.gate.gain.setTargetAtTime(1.0, now, 0.015);
+                    }
+                    if (engine.activeTab === 'mixer' && engine.currentBank !== 'dca') {
+                        updateLedColumn(`vu-ch-${idx}`, peakDb);
+                        const isVisible = engine.currentBank === 'all' ||
+                            (engine.currentBank === '1-8' && idx < 8) ||
+                            (engine.currentBank === '9-16' && idx >= 8);
+                        if (isVisible) {
+                            drawChannelMiniScope(ch, idx, node.analyser);
+                        }
+                    }
+                });
+
+                const dbL = getAnalyserPeakDb(engine.nodes.master.analyserL);
+                const dbR = getAnalyserPeakDb(engine.nodes.master.analyserR);
+
+                if (engine.activeTab === 'mixer') {
+                    updateLedColumn('vu-master-L', dbL);
+                    updateLedColumn('vu-master-R', dbR);
+
+                    const pL = document.getElementById('master-peak-l');
+                    const pR = document.getElementById('master-peak-r');
+                    if (pL) pL.textContent = dbL <= -60 ? '-∞ dB' : `${dbL.toFixed(1)} dB`;
+                    if (pR) pR.textContent = dbR <= -60 ? '-∞ dB' : `${dbR.toFixed(1)} dB`;
+
+                    const lufsEl = document.getElementById('master-lufs-readout');
+                    const phaseEl = document.getElementById('master-phase-readout');
+                    const avgDb = Math.max(dbL, dbR);
+                    if (lufsEl) lufsEl.textContent = avgDb <= -55 ? '-∞ LUFS' : `${(avgDb - 3.2).toFixed(1)} LUFS`;
+                    if (phaseEl) {
+                        const diff = Math.abs(dbL - dbR);
+                        const corr = avgDb <= -55 ? 1.0 : Math.max(-0.5, 1.0 - diff / 24);
+                        phaseEl.textContent = `${corr >= 0 ? '+' : ''}${corr.toFixed(2)}`;
+                    }
+                } else if (engine.activeTab === 'dyn') {
+                    const chIdx = engine.selectedChannel === 'master' ? 0 : engine.selectedChannel;
+                    const node = engine.nodes.tracks[chIdx];
+                    const ch = engine.channels[chIdx];
+                    if (node) {
+                        const gr = Math.abs(node.comp.reduction || 0);
+                        const grLive = document.getElementById('dyn-gr-live');
+                        const grVal = document.getElementById('dyn-gr-val');
+                        const grMeter = document.getElementById('dyn-gr-meter');
+                        if (grLive) grLive.textContent = `GR: -${gr.toFixed(1)} dB`;
+                        if (grVal) grVal.textContent = `-${gr.toFixed(1)} dB`;
+                        if (grMeter) grMeter.style.width = `${Math.min(100, (gr / 18) * 100)}%`;
+
+                        const gBadge = document.getElementById('gate-status-badge');
+                        if (gBadge) {
+                            if (!ch.gate.enabled) {
+                                gBadge.textContent = 'BYPASSED (OPEN)';
+                                gBadge.className = 'text-slate-400 font-bold';
+                            } else {
+                                const open = node.gate.gain.value > 0.5;
+                                gBadge.textContent = open ? 'OPEN (PASSING)' : 'CLOSED (GATED)';
+                                gBadge.className = open ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold';
+                            }
+                        }
+                    }
+                } else if (engine.activeTab === 'eq') {
+                    drawEqGraph();
+                } else if (engine.activeTab === 'fx' && engine.nodes.master.limiter) {
+                    const gr = Math.abs(engine.nodes.master.limiter.reduction || 0);
+                    const grTxt = document.getElementById('fx-gr-text');
+                    const grBar = document.getElementById('fx-gr-bar');
+                    if (grTxt) grTxt.textContent = `${gr.toFixed(1)} dB`;
+                    if (grBar) grBar.style.width = `${Math.min(100, (gr / 12) * 100)}%`;
+                }
+            }
+            requestAnimationFrame(mainAnimationLoop);
+        }
+
+        // ==========================================
+        // 10. TRANSPORT & SCENE PRESET HANDLERS
+        // ==========================================
+        document.getElementById('btn-play').addEventListener('click', () => {
+            engine.play();
+            showToast('Console Audio Engine Running', 'success');
+        });
+        document.getElementById('btn-pause').addEventListener('click', () => engine.pause());
+        document.getElementById('btn-stop').addEventListener('click', () => engine.stop());
+
+        document.getElementById('btn-demo-synth').addEventListener('click', function () {
+            engine.demoMode = !engine.demoMode;
+            const led = document.getElementById('demo-led');
+            const lbl = this.querySelector('span:last-child');
+            led.className = engine.demoMode ? 'w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]' : 'w-2 h-2 rounded-full bg-slate-600';
+            lbl.textContent = engine.demoMode ? 'SYNTH DEMO: ON' : 'SYNTH DEMO: OFF';
+        });
+
+        document.getElementById('bpm-input').addEventListener('change', (e) => {
+            engine.bpm = Math.max(60, Math.min(180, parseInt(e.target.value) || 124));
+            e.target.value = engine.bpm;
+        });
+
+        document.getElementById('btn-save-scene').addEventListener('click', () => {
+            const key = 'studiopro_dx16_' + document.getElementById('scene-select').value;
+            const payload = {
+                bpm: engine.bpm,
+                channels: engine.channels.map(c => ({
+                    label: c.label, gain: c.gain, fx1: c.fx1, fx2: c.fx2, pan: c.pan,
+                    fader: c.fader, mute: c.mute, solo: c.solo, eq: c.eq,
+                    phaseInvert: c.phaseInvert, phantom48v: c.phantom48v,
+                    dcaGroup: c.dcaGroup, gate: c.gate, comp: c.comp, afb: c.afb
+                })),
+                dcas: engine.dcas,
+                master: engine.master,
+                fx: engine.fx
+            };
+            localStorage.setItem(key, JSON.stringify(payload));
+            showToast('Scene Snapshot Saved!', 'success');
+        });
+
+        document.getElementById('btn-load-scene').addEventListener('click', () => {
+            const key = 'studiopro_dx16_' + document.getElementById('scene-select').value;
+            const raw = localStorage.getItem(key);
+            if (!raw) {
+                showToast('No saved snapshot in this slot yet.', 'warn');
+                return;
+            }
+            const data = JSON.parse(raw);
+            engine.bpm = data.bpm || 124;
+            document.getElementById('bpm-input').value = engine.bpm;
+            data.channels.forEach((sc, i) => Object.assign(engine.channels[i], sc));
+            if (data.dcas) data.dcas.forEach((sd, i) => Object.assign(engine.dcas[i], sd));
+            Object.assign(engine.master, data.master);
+            Object.assign(engine.fx, data.fx);
+            switchMenuTab(engine.activeTab);
+            if (engine.ctx) {
+                engine.channels.forEach((_, i) => {
+                    engine.syncChannelEqNodes(i);
+                    engine.syncChannelAfbNodes(i);
+                });
+                engine.syncChannelEqNodes('master');
+                engine.updateMuteSoloStates();
+            }
+            showToast('Scene Loaded!', 'info');
+        });
+
+        // ==========================================
+        // 11. PRO DIGITAL MIXER EXTENSIONS
+        // ==========================================
+        function toggleChannelPhase(idx) {
+            const ch = engine.channels[idx];
+            ch.phaseInvert = !ch.phaseInvert;
+            if (engine.nodes.tracks[idx] && engine.ctx) {
+                engine.nodes.tracks[idx].phase.gain.setValueAtTime(ch.phaseInvert ? -1 : 1, engine.ctx.currentTime);
+            }
+            renderMixerView();
+            showToast(`${ch.name} Phase ${ch.phaseInvert ? 'INVERTED (180°)' : 'NORMAL (0°)'}`, 'info');
+        }
+
+        function toggleChannel48V(idx) {
+            const ch = engine.channels[idx];
+            ch.phantom48v = !ch.phantom48v;
+            renderMixerView();
+            showToast(`${ch.name} +48V Phantom Power ${ch.phantom48v ? 'ON' : 'OFF'}`, ch.phantom48v ? 'warn' : 'info');
+        }
+
+        function cycleChannelDca(idx) {
+            const ch = engine.channels[idx];
+            ch.dcaGroup = (ch.dcaGroup + 1) % 5;
+            engine.updateMuteSoloStates();
+            renderMixerView();
+            showToast(ch.dcaGroup > 0 ? `${ch.name} assigned to DCA ${ch.dcaGroup}` : `${ch.name} unassigned from DCA`, 'info');
+        }
+
+        function toggleStereoLinkPair(evenIdx) {
+            const chA = engine.channels[evenIdx];
+            const chB = engine.channels[evenIdx + 1];
+            chA.stereoLinkNext = !chA.stereoLinkNext;
+            if (chA.stereoLinkNext) {
+                chA.pan = -0.85;
+                chB.pan = 0.85;
+                chB.fader = chA.fader;
+                if (engine.ctx) {
+                    engine.nodes.tracks[evenIdx].pan.pan.setValueAtTime(-0.85, engine.ctx.currentTime);
+                    engine.nodes.tracks[evenIdx + 1].pan.pan.setValueAtTime(0.85, engine.ctx.currentTime);
+                }
+                engine.updateMuteSoloStates();
+                showToast(`Stereo Linked CH ${evenIdx + 1} (L) & CH ${evenIdx + 2} (R)`, 'success');
+            } else {
+                showToast(`Unlinked CH ${evenIdx + 1} & CH ${evenIdx + 2}`, 'info');
+            }
+            renderMixerView();
+        }
+
+        function toggleDcaMute(dIdx) {
+            engine.dcas[dIdx].mute = !engine.dcas[dIdx].mute;
+            engine.updateMuteSoloStates();
+            renderMixerView();
+        }
+
+        function toggleDcaSolo(dIdx) {
+            engine.dcas[dIdx].solo = !engine.dcas[dIdx].solo;
+            engine.updateMuteSoloStates();
+            renderMixerView();
+        }
+
+        function clearAllSolos() {
+            engine.channels.forEach(c => c.solo = false);
+            engine.dcas.forEach(d => d.solo = false);
+            engine.updateMuteSoloStates();
+            if (engine.activeTab === 'mixer') renderMixerView();
+            showToast('All Channel & DCA Solos Cleared', 'info');
+        }
+
+        function openChannelDynDirect(idx) {
+            engine.selectedChannel = idx;
+            updateSelectedBadge();
+            switchMenuTab('dyn');
+        }
+
+        function renderDynView() {
+            const chIdx = engine.selectedChannel === 'master' ? 0 : engine.selectedChannel;
+            engine.selectedChannel = chIdx;
+            const ch = engine.channels[chIdx];
+
+            const bar = document.getElementById('dyn-channel-selector-bar');
+            bar.innerHTML = '';
+            engine.channels.forEach((c, i) => {
+                const btn = document.createElement('button');
+                btn.className = `hw-btn px-2 py-1.5 rounded text-[10px] font-mono font-bold ${i === chIdx ? 'nav-tab active' : 'text-slate-300'}`;
+                btn.textContent = `CH${i + 1}`;
+                btn.onclick = () => { engine.selectedChannel = i; updateSelectedBadge(); renderDynView(); };
+                bar.appendChild(btn);
+            });
+
+            document.getElementById('dyn-active-title').textContent = `${ch.name} — ${ch.label}`;
+
+            const afbBtn = document.getElementById('btn-afb-enable');
+            afbBtn.textContent = ch.afb.enabled ? 'AFB: ON' : 'AFB: OFF';
+            afbBtn.className = `btn-afb ${ch.afb.enabled ? 'active' : ''} hw-btn px-3 py-1 rounded text-xs font-extrabold text-slate-300`;
+
+            document.getElementById('afb-knobs-grid').innerHTML = `
+                ${createKnobHTML({
+                    id: 'dyn-afbSens', label: 'SENSITIVITY', min: 120, max: 225, value: ch.afb.sensitivity,
+                    styleClass: 'knob-afb', sizeClass: 'knob-lg',
+                    formatFn: v => `${Math.round(((225 - v) / 105) * 100)}%`
+                })}
+            `;
+
+            const activeNotches = ch.afb.notches.filter(n => n.active).length;
+            document.getElementById('afb-lock-count').textContent = `${activeNotches} / 4 ACTIVE`;
+            document.getElementById('afb-notches-list').innerHTML = ch.afb.notches.map(n => `
+                <span class="py-1 px-1 rounded border ${n.active ? 'bg-teal-950/80 border-teal-500/60 text-teal-300 font-bold' : 'bg-slate-900 border-slate-800 text-slate-500'}">
+                    ${n.active ? formatFreq(n.freq) : 'OPEN'}
+                </span>
+            `).join('');
+
+            const gateBtn = document.getElementById('btn-gate-enable');
+            gateBtn.textContent = ch.gate.enabled ? 'GATE: ON' : 'GATE: OFF';
+            gateBtn.className = `btn-dyn ${ch.gate.enabled ? 'active' : ''} hw-btn px-3 py-1 rounded text-xs font-extrabold text-slate-300`;
+
+            const compBtn = document.getElementById('btn-comp-enable');
+            compBtn.textContent = ch.comp.enabled ? 'COMP: ON' : 'COMP: OFF';
+            compBtn.className = `btn-dyn ${ch.comp.enabled ? 'active' : ''} hw-btn px-3 py-1 rounded text-xs font-extrabold text-slate-300`;
+
+            document.getElementById('gate-knobs-grid').innerHTML = `
+                ${createKnobHTML({ id: 'dyn-gateThresh', label: 'THRESH', min: -70, max: 0, value: ch.gate.threshold, unit: 'dB', styleClass: 'knob-gate' })}
+                ${createKnobHTML({ id: 'dyn-gateRange', label: 'RANGE', min: -80, max: 0, value: ch.gate.range, unit: 'dB', styleClass: 'knob-gate' })}
+                ${createKnobHTML({ id: 'dyn-gateAttack', label: 'ATTACK', min: 0.001, max: 0.1, value: ch.gate.attack, styleClass: 'knob-gate', formatFn: v => Math.round(v * 1000) + 'ms' })}
+                ${createKnobHTML({ id: 'dyn-gateRelease', label: 'RELEASE', min: 0.02, max: 0.8, value: ch.gate.release, styleClass: 'knob-gate', formatFn: v => Math.round(v * 1000) + 'ms' })}
+            `;
+
+            document.getElementById('comp-knobs-grid').innerHTML = `
+                ${createKnobHTML({ id: 'dyn-compThresh', label: 'THRESH', min: -48, max: 0, value: ch.comp.threshold, unit: 'dB', styleClass: 'knob-dyn' })}
+                ${createKnobHTML({ id: 'dyn-compRatio', label: 'RATIO', min: 1, max: 20, value: ch.comp.ratio, styleClass: 'knob-dyn', formatFn: v => v.toFixed(1) + ':1' })}
+                ${createKnobHTML({ id: 'dyn-compMakeup', label: 'MAKEUP', min: 0, max: 18, value: ch.comp.makeup, unit: 'dB', styleClass: 'knob-dyn' })}
+                ${createKnobHTML({ id: 'dyn-compAttack', label: 'ATTACK', min: 0.001, max: 0.15, value: ch.comp.attack, styleClass: 'knob-dyn', formatFn: v => Math.round(v * 1000) + 'ms' })}
+                ${createKnobHTML({ id: 'dyn-compRelease', label: 'RELEASE', min: 0.02, max: 1.0, value: ch.comp.release, styleClass: 'knob-dyn', formatFn: v => Math.round(v * 1000) + 'ms' })}
+            `;
+
+            bindRotaryKnobs();
+            drawDynCurve();
+        }
+
+        function toggleChannelGate() {
+            const ch = engine.channels[engine.selectedChannel];
+            ch.gate.enabled = !ch.gate.enabled;
+            renderDynView();
+        }
+
+        function toggleChannelComp() {
+            const chIdx = engine.selectedChannel;
+            const ch = engine.channels[chIdx];
+            ch.comp.enabled = !ch.comp.enabled;
+            const node = engine.nodes.tracks[chIdx];
+            if (node && engine.ctx) {
+                const now = engine.ctx.currentTime;
+                node.comp.threshold.setTargetAtTime(ch.comp.enabled ? ch.comp.threshold : 0, now, 0.015);
+                node.comp.ratio.setTargetAtTime(ch.comp.enabled ? ch.comp.ratio : 1, now, 0.015);
+                node.makeup.gain.setTargetAtTime(ch.comp.enabled ? Math.pow(10, ch.comp.makeup / 20) : 1, now, 0.015);
+            }
+            renderDynView();
+        }
+
+        function applyDynPreset(preset) {
+            const chIdx = engine.selectedChannel;
+            const ch = engine.channels[chIdx];
+            if (preset === 'vocal') {
+                ch.afb.enabled = true;
+                ch.afb.sensitivity = 155;
+                ch.gate = { enabled: true, threshold: -46, range: -45, attack: 0.004, release: 0.15 };
+                ch.comp = { enabled: true, threshold: -18, ratio: 3.5, attack: 0.008, release: 0.14, makeup: 3.0 };
+            } else if (preset === 'drum') {
+                ch.afb.enabled = false;
+                ch.gate = { enabled: true, threshold: -36, range: -60, attack: 0.002, release: 0.09 };
+                ch.comp = { enabled: true, threshold: -14, ratio: 5.0, attack: 0.018, release: 0.10, makeup: 3.5 };
+            } else {
+                ch.afb.enabled = false;
+                ch.gate.enabled = false;
+                ch.comp.enabled = false;
+            }
+            engine.syncChannelAfbNodes(chIdx);
+            const node = engine.nodes.tracks[chIdx];
+            if (node && engine.ctx) {
+                const now = engine.ctx.currentTime;
+                node.comp.threshold.setTargetAtTime(ch.comp.enabled ? ch.comp.threshold : 0, now, 0.015);
+                node.comp.ratio.setTargetAtTime(ch.comp.enabled ? ch.comp.ratio : 1, now, 0.015);
+                node.makeup.gain.setTargetAtTime(ch.comp.enabled ? Math.pow(10, ch.comp.makeup / 20) : 1, now, 0.015);
+            }
+            renderDynView();
+            showToast(`Applied ${preset.toUpperCase()} Preset`, 'success');
+        }
+
+        function drawDynCurve() {
+            const canvas = document.getElementById('dyn-canvas');
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = Math.max(240, Math.floor(rect.width));
+            canvas.height = Math.max(180, Math.floor(rect.height));
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.strokeStyle = '#1e222b';
+            ctx.lineWidth = 1;
+            for (let i = 1; i < 6; i++) {
+                const x = (i / 6) * w, y = (i / 6) * h;
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#334155';
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(w, 0); ctx.stroke();
+            ctx.setLineDash([]);
+
+            const ch = engine.channels[engine.selectedChannel === 'master' ? 0 : engine.selectedChannel];
+            ctx.strokeStyle = '#f97316';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            for (let px = 0; px <= w; px += 2) {
+                const inDb = -60 + (px / w) * 60;
+                let outDb = inDb;
+                if (ch.gate.enabled && inDb < ch.gate.threshold) {
+                    outDb = Math.max(-60, inDb + ch.gate.range * 0.6);
+                }
+                if (ch.comp.enabled && outDb > ch.comp.threshold) {
+                    outDb = ch.comp.threshold + (outDb - ch.comp.threshold) / ch.comp.ratio;
+                }
+                if (ch.comp.enabled) outDb += ch.comp.makeup;
+                const py = h - ((Math.max(-60, Math.min(0, outDb)) + 60) / 60) * h;
+                if (px === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+        }
+
+        // Tap Tempo
+        let tapTimes = [];
+        function handleTapTempo() {
+            const now = performance.now();
+            if (tapTimes.length > 0 && now - tapTimes[tapTimes.length - 1] > 2000) tapTimes = [];
+            tapTimes.push(now);
+            if (tapTimes.length > 4) tapTimes.shift();
+            if (tapTimes.length >= 2) {
+                let sum = 0;
+                for (let i = 1; i < tapTimes.length; i++) sum += tapTimes[i] - tapTimes[i - 1];
+                const avgMs = sum / (tapTimes.length - 1);
+                const newBpm = Math.max(60, Math.min(180, Math.round(60000 / avgMs)));
+                engine.bpm = newBpm;
+                document.getElementById('bpm-input').value = newBpm;
+                showToast(`Tap Tempo: ${newBpm} BPM`, 'info');
+            }
+        }
+
+        // Live Master Stereo WAV Recorder
+        let recProcessor = null;
+        let recBuffersL = [];
+        let recBuffersR = [];
+        let isRecordingWav = false;
+
+        function toggleMasterRecording() {
+            engine.initAudioContext();
+            const btn = document.getElementById('btn-master-rec');
+            const lbl = document.getElementById('rec-label');
+
+            if (!isRecordingWav) {
+                recBuffersL = [];
+                recBuffersR = [];
+                recProcessor = engine.ctx.createScriptProcessor(4096, 2, 2);
+                recProcessor.onaudioprocess = (e) => {
+                    if (!isRecordingWav) return;
+                    recBuffersL.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+                    recBuffersR.push(new Float32Array(e.inputBuffer.getChannelData(1)));
+                };
+                engine.nodes.master.limiter.connect(recProcessor);
+                recProcessor.connect(engine.ctx.destination);
+                isRecordingWav = true;
+                btn.classList.add('btn-rec', 'active');
+                lbl.textContent = 'STOP & SAVE';
+                showToast('Recording Master Stereo Mix...', 'warn');
+            } else {
+                isRecordingWav = false;
+                try {
+                    engine.nodes.master.limiter.disconnect(recProcessor);
+                    recProcessor.disconnect();
+                } catch (e) {}
+                btn.classList.remove('btn-rec', 'active');
+                lbl.textContent = 'REC WAV';
+                exportStereoWavFile(recBuffersL, recBuffersR, engine.ctx.sampleRate);
+            }
+        }
+
+        function exportStereoWavFile(chunksL, chunksR, sampleRate) {
+            const totalLen = chunksL.reduce((acc, b) => acc + b.length, 0);
+            if (totalLen === 0) return;
+            const buffer = new ArrayBuffer(44 + totalLen * 4);
+            const view = new DataView(buffer);
+            const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + totalLen * 4, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 2, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 4, true);
+            view.setUint16(32, 4, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, 'data');
+            view.setUint32(40, totalLen * 4, true);
+
+            let offset = 44;
+            for (let c = 0; c < chunksL.length; c++) {
+                const L = chunksL[c], R = chunksR[c];
+                for (let i = 0; i < L.length; i++) {
+                    const sL = Math.max(-1, Math.min(1, L[i]));
+                    const sR = Math.max(-1, Math.min(1, R[i]));
+                    view.setInt16(offset, sL < 0 ? sL * 0x8000 : sL * 0x7FFF, true);
+                    view.setInt16(offset + 2, sR < 0 ? sR * 0x8000 : sR * 0x7FFF, true);
+                    offset += 4;
+                }
+            }
+
+            const blob = new Blob([view], { type: 'audio/wav' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `StudioPro_DX16_Master_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.wav`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Master Stereo WAV Exported!', 'success');
+        }
+
+        // Calibration Test Oscillator & Talkback Dim
+        function toggleTestOscillator(type) {
+            engine.initAudioContext();
+            const btnSine = document.getElementById('btn-osc-sine');
+            const btnPink = document.getElementById('btn-osc-pink');
+
+            if (engine.oscNode) {
+                try { engine.oscNode.stop(); engine.oscNode.disconnect(); } catch (e) {}
+                engine.oscNode = null;
+                btnSine.classList.remove('btn-link', 'active');
+                btnPink.classList.remove('btn-link', 'active');
+                if (engine.oscType === type) {
+                    engine.oscType = null;
+                    showToast('Test Oscillator Stopped', 'info');
+                    return;
+                }
+            }
+
+            engine.oscType = type;
+            const g = engine.ctx.createGain();
+            g.gain.value = 0.12;
+            g.connect(engine.nodes.master.sum);
+
+            if (type === 'sine') {
+                const osc = engine.ctx.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.value = 1000;
+                osc.connect(g);
+                osc.start();
+                engine.oscNode = osc;
+                btnSine.classList.add('btn-link', 'active');
+                showToast('1kHz Calibration Tone Active (-18dBFS)', 'warn');
+            } else {
+                const len = engine.ctx.sampleRate * 2;
+                const buf = engine.ctx.createBuffer(1, len, engine.ctx.sampleRate);
+                const out = buf.getChannelData(0);
+                let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                for (let i = 0; i < len; i++) {
+                    const white = Math.random() * 2 - 1;
+                    b0 = 0.99886 * b0 + white * 0.0555179;
+                    b1 = 0.99332 * b1 + white * 0.0750759;
+                    b2 = 0.96900 * b2 + white * 0.1538520;
+                    b3 = 0.86650 * b3 + white * 0.3104856;
+                    b4 = 0.55000 * b4 + white * 0.5329522;
+                    b5 = -0.7616 * b5 - white * 0.0168980;
+                    out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.05;
+                    b6 = white * 0.115926;
+                }
+                const src = engine.ctx.createBufferSource();
+                src.buffer = buf;
+                src.loop = true;
+                src.connect(g);
+                src.start();
+                engine.oscNode = src;
+                btnPink.classList.add('btn-link', 'active');
+                showToast('Pink Noise PA Calibration Active', 'warn');
+            }
+        }
+
+        function setTalkback(active) {
+            engine.initAudioContext();
+            engine.talkbackActive = active;
+            engine.updateMuteSoloStates();
+            if (active) showToast('TALKBACK ACTIVE — Master Dimmed -15 dB', 'warn');
+        }
+
+        window.onload = function () {
+            refreshAudioInputDevices(false);
+            renderMixerView();
+            engine.channels.forEach((ch, idx) => {
+                if (idx < 8) drawChannelMiniScope(ch, idx, null);
+            });
+            requestAnimationFrame(mainAnimationLoop);
+        };
+    </script>
+</body>
+</html>
